@@ -424,7 +424,7 @@ flowchart LR
 
 כללים שחוסמים כברירת מחדל; `staff` ו־`rateLimits` נגישים רק לשרת; השדות `token` ו־`createdAt` של הזמנה אינם
 ניתנים לשינוי; אין מידע אישי ביומנים; סודות רק ב־Secret Manager. עוד:
-[docs/system/infrastructure.md](docs/system/infrastructure.md#trust-boundaries).
+[docs/system/infrastructure.md](docs/system/infrastructure.md#גבולות-אמון).
 
 </div>
 
