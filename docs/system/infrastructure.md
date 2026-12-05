@@ -15,7 +15,7 @@ resource idempotently.
 
 ```mermaid
 flowchart LR
-  GH["GitHub<br/>danielhanoka-ui/tamara-studio"]
+  GH["GitHub<br/>danielhanuka/tamara-design"]
   U(["Visitors and Tamara"])
   subgraph AH["Firebase App Hosting · europe-west4"]
     direction TB

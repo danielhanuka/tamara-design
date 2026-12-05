@@ -30,7 +30,7 @@
 
 | # | פעולה | למה |
 |---|---|---|
-| ☐ C1 | חיבור מחדש של App Hosting לריפו `danielhanoka-ui/tamara-studio`, בשני ה־backends | הריפו הועבר; בלי זה דחיפה ל־`main` לא מגיעה לאתר |
+| ☐ C1 | חיבור מחדש של App Hosting לריפו `danielhanuka/tamara-design`, בשני ה־backends | הריפו הועבר (פרטי, בחשבון `danielhanuka`); בלי זה דחיפה ל־`main` לא מגיעה לאתר |
 | ☐ C2 | יצירת ענף `develop` ובדיקה שה־backend של התצוגה המקדימה בונה ממנו | הענף לא קיים, ולכן סביבת התצוגה לא מתעדכנת |
 | ☐ C3 | Firebase → Project settings → Cloud Messaging → Web Push certificates → Generate key pair; להדביק את המפתח הציבורי ב־`NEXT_PUBLIC_FIREBASE_VAPID_KEY` ב־`apphosting.yaml` (כרגע בהערה) ולהפיץ | בלי המפתח אין התראות דחיפה |
 | ☐ C4 | `gcloud services enable fcmregistrations.googleapis.com --project=tamara-design`; אם למפתח ה־API של הדפדפן יש הגבלות, לאפשר FCM Registration API ו־Firebase Installations API | נדרש לרישום הטלפון |

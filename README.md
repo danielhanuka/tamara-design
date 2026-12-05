@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/danielhanoka-ui/tamara-studio/actions/workflows/ci.yml"><img src="https://github.com/danielhanoka-ui/tamara-studio/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/danielhanuka/tamara-design/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-c88e90?logo=githubactions&logoColor=white&labelColor=391012" alt="CI: GitHub Actions"></a>
   <a href="https://tamara-design.biz"><img src="https://img.shields.io/badge/live-tamara--design.biz-c88e90?labelColor=391012" alt="Live site"></a>
   <img src="https://img.shields.io/badge/tests-491%20unit%20%C2%B7%2032%20rules%20%C2%B7%2092%20e2e-c88e90?labelColor=391012" alt="Tests: 491 unit, 32 rules, 92 end-to-end">
   <br/>
@@ -586,7 +586,7 @@ hex colours, shadows, gradients and other breaches of the design contract.
 | [Changelog](CHANGELOG.md) | Version history |
 
 Original artwork, raw illustration sheets and the first prototype are attached to the
-[v1.0.0 release](../../releases/tag/v1.0.0) rather than stored in the repository.
+[v1.0.0 release](https://github.com/danielhanoka-ui/tamara-studio/releases/tag/v1.0.0) rather than stored in the repository.
 
 ## License
 
