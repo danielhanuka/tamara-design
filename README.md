@@ -1,24 +1,14 @@
-<h1 align="center">Tamara Studio</h1>
+<h1 align="center" dir="rtl">תמרה · סטודיו</h1>
 
-<p align="center">
-  <strong>Handmade epoxy, plaster and Judaica: from a product page to a WhatsApp chat in one tap.</strong><br/>
-  A Hebrew, right-to-left storefront and a phone-first admin for a one-person studio.
-</p>
-
-<div dir="rtl" align="center">
-
-**אתר וניהול לסטודיו של תמרה: בוחרים פריט, גוון והקדשה, ולחיצה אחת פותחת וואטסאפ עם פנייה מוכנה.**
-
-</div>
-
-<p align="center">
-  <img src="docs/screenshots/hero.png" alt="Tamara Studio: the storefront on a desktop and the admin on a phone" width="100%">
+<p align="center" dir="rtl">
+  <strong>אפוקסי, גבס ויודאיקה בעבודת יד: מדף המוצר לשיחת וואטסאפ בלחיצה אחת.</strong><br/>
+  אתר בעברית, מימין לשמאל, ואפליקציית ניהול לטלפון, לסטודיו של אישה אחת.
 </p>
 
 <p align="center">
-  <a href="https://github.com/danielhanuka/tamara-design/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-GitHub%20Actions-c88e90?logo=githubactions&logoColor=white&labelColor=391012" alt="CI: GitHub Actions"></a>
-  <a href="https://tamara-design.biz"><img src="https://img.shields.io/badge/live-tamara--design.biz-c88e90?labelColor=391012" alt="Live site"></a>
-  <img src="https://img.shields.io/badge/tests-491%20unit%20%C2%B7%2032%20rules%20%C2%B7%2092%20e2e-c88e90?labelColor=391012" alt="Tests: 491 unit, 32 rules, 92 end-to-end">
+  <a href="https://github.com/danielhanuka/tamara-design/actions/workflows/ci.yml"><img src="https://github.com/danielhanuka/tamara-design/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://tamara-design.biz"><img src="https://img.shields.io/badge/live-tamara--design.biz-c88e90?labelColor=391012" alt="האתר החי"></a>
+  <img src="https://img.shields.io/badge/tests-491%20unit%20%C2%B7%2032%20rules%20%C2%B7%2092%20e2e-c88e90?labelColor=391012" alt="בדיקות: 491 יחידה, 32 כללים, 92 מקצה לקצה">
   <br/>
   <img src="https://img.shields.io/badge/Next.js-16-571e32?logo=nextdotjs&logoColor=white&labelColor=391012" alt="Next.js 16">
   <img src="https://img.shields.io/badge/React-19-571e32?logo=react&logoColor=white&labelColor=391012" alt="React 19">
@@ -26,121 +16,77 @@
   <img src="https://img.shields.io/badge/Tailwind%20CSS-4-571e32?logo=tailwindcss&logoColor=white&labelColor=391012" alt="Tailwind CSS 4">
   <img src="https://img.shields.io/badge/Firebase-App%20Hosting-9a4f48?logo=firebase&logoColor=white&labelColor=391012" alt="Firebase App Hosting">
   <img src="https://img.shields.io/badge/Cloud-Firestore-9a4f48?logo=googlecloud&logoColor=white&labelColor=391012" alt="Cloud Firestore">
-  <img src="https://img.shields.io/badge/admin-PWA-b1716b?logo=pwa&logoColor=white&labelColor=391012" alt="Installable PWA">
-  <img src="https://img.shields.io/badge/RTL-%D7%A2%D7%91%D7%A8%D7%99%D7%AA-b1716b?labelColor=391012" alt="RTL Hebrew">
+  <img src="https://img.shields.io/badge/admin-PWA-b1716b?logo=pwa&logoColor=white&labelColor=391012" alt="אפליקציית ניהול PWA">
+  <img src="https://img.shields.io/badge/RTL-%D7%A2%D7%91%D7%A8%D7%99%D7%AA-b1716b?labelColor=391012" alt="עברית, מימין לשמאל">
 </p>
 
-<p align="center">
-  <a href="https://tamara-design.biz"><b>Live site</b></a> &nbsp;·&nbsp;
-  <a href="docs/system/README.md"><b>System guide</b></a> &nbsp;·&nbsp;
-  <a href="#architecture"><b>Architecture</b></a> &nbsp;·&nbsp;
-  <a href="#getting-started"><b>Getting started</b></a> &nbsp;·&nbsp;
-  <a href="#documentation"><b>Docs</b></a>
+<p align="center" dir="rtl">
+  <a href="https://tamara-design.biz"><b>האתר החי</b></a> &nbsp;·&nbsp;
+  <a href="docs/system/README.md"><b>מדריך המערכת</b></a> &nbsp;·&nbsp;
+  <a href="#ארכיטקטורה"><b>ארכיטקטורה</b></a> &nbsp;·&nbsp;
+  <a href="#התחלה-מהירה"><b>התחלה מהירה</b></a> &nbsp;·&nbsp;
+  <a href="#תיעוד"><b>תיעוד</b></a>
 </p>
-
-## At a glance
-
-Visitors browse the catalogue, choose a colour and a dedication, and send the request to Tamara on WhatsApp in one
-tap. Every request is saved with a short code (`TM-4K7Q`) and lands in an admin area Tamara runs from her phone.
-Printed products are fulfilled through Printful.
-
-<table>
-  <tr>
-    <th colspan="3" align="left">For the visitor</th>
-  </tr>
-  <tr>
-    <td width="33%" valign="top"><b>A catalogue that tells the truth</b><br/>Categories, filters, and every piece marked handmade, supplied or printed by Printful.</td>
-    <td width="33%" valign="top"><b>Choose it, see the price</b><br/>Only colours Tamara has in stock on her materials board, an optional dedication, a live price.</td>
-    <td width="33%" valign="top"><b>One tap to WhatsApp</b><br/>A prepared message with a link to the request; works on phones, on desktop (QR code) and in Instagram's browser.</td>
-  </tr>
-  <tr>
-    <td valign="top"><b>My list</b><br/>Save pieces on the device and send them as one inquiry.</td>
-    <td valign="top"><b>Custom and events</b><br/>Describe an idea and a date; it arrives as a request with notes.</td>
-    <td valign="top"><b>Accessible and private</b><br/>RTL Hebrew, axe-checked screens, cookie consent, GA4 only after consent.</td>
-  </tr>
-  <tr>
-    <th colspan="3" align="left">For Tamara</th>
-  </tr>
-  <tr>
-    <td valign="top"><b>Today, on her phone</b><br/>Unanswered inquiries, pending design approvals, deliveries this week, monthly capacity.</td>
-    <td valign="top"><b>Inquiry to order</b><br/>Status timeline, quote, one-tap conversion, payments, delivery, fulfiller and an audit log.</td>
-    <td valign="top"><b>Catalogue editor</b><br/>Photos re-encoded to AVIF and WebP in five sizes, categories, colours, publish or hide.</td>
-  </tr>
-  <tr>
-    <td valign="top"><b>Her own words</b><br/>Edits home, about, FAQ and care copy; legal pages fill in her business details.</td>
-    <td valign="top"><b>Push and e-mail</b><br/>New inquiries, 15-minute reminders and a 07:00 digest, silent in quiet hours and on Shabbat.</td>
-    <td valign="top"><b>Installable, works offline</b><br/>A home-screen app with Google sign-in; changes made offline sync when the phone is back online.</td>
-  </tr>
-</table>
-
-### Public site
-
-<table>
-  <tr>
-    <td colspan="4" align="center" valign="top"><img src="docs/screenshots/home-desktop.png" width="290" alt="Home page"><br><sub><b>Home</b>: hand-drawn illustration and display type</sub></td>
-    <td colspan="4" align="center" valign="top"><img src="docs/screenshots/product-desktop.png" width="290" alt="Product page with colour and dedication options"><br><sub><b>Product</b>: colours from the materials board, dedication, live price</sub></td>
-    <td colspan="4" align="center" valign="top"><img src="docs/screenshots/shop-desktop.png" width="290" alt="Catalogue"><br><sub><b>Catalogue</b>: handmade pieces shown as plates</sub></td>
-  </tr>
-  <tr>
-    <td colspan="3" align="center" valign="top"><img src="docs/screenshots/home-mobile.png" width="200" alt="Home page at phone width"><br><sub><b>Home</b> on a phone</sub></td>
-    <td colspan="3" align="center" valign="top"><img src="docs/screenshots/product-mobile.png" width="200" alt="Product page at phone width with a colour chosen"><br><sub><b>Product</b>, with the WhatsApp bar</sub></td>
-    <td colspan="3" align="center" valign="top"><img src="docs/screenshots/inquiry-handoff-mobile.png" width="200" alt="The panel shown after coming back from WhatsApp, with the inquiry code"><br><sub><b>Back from WhatsApp</b>: what happens next, and the inquiry code</sub></td>
-    <td colspan="3" align="center" valign="top"><img src="docs/screenshots/about-mobile.png" width="200" alt="About page at phone width"><br><sub><b>About</b>: Tamara's story, editable from the admin</sub></td>
-  </tr>
-</table>
-
-### Admin, on Tamara's phone
-
-<table>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/admin-today.png" width="240" alt="Admin Today screen"><br><sub><b>Today</b>: waiting inquiries, approvals, deliveries this week</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/admin-inquiry.png" width="240" alt="Inquiry detail in the admin"><br><sub><b>Inquiry</b>: what was asked, from where, and one-tap status</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/admin-order.png" width="240" alt="Order detail with its stages"><br><sub><b>Order</b>: stages from design approval to delivery</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/admin-catalog.png" width="240" alt="Catalogue list in the admin"><br><sub><b>Catalogue</b>: published, hidden and draft products</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/admin-product-editor.png" width="240" alt="Product editor, photos step"><br><sub><b>Product editor</b>: four steps, photos with alt text</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/admin-categories.png" width="240" alt="Categories in the admin"><br><sub><b>Categories</b>: order, home-page picks, product counts</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/admin-content.png" width="240" alt="Site content editor"><br><sub><b>Site content</b>: home page, story, FAQ and care texts</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/admin-settings.png" width="240" alt="Settings, notifications section"><br><sub><b>Settings</b>: push and e-mail alerts, quiet hours, reminders</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/admin-legal.png" width="240" alt="Settings, legal pages section"><br><sub><b>Legal pages</b>: details filled into the terms, lawyer sign-off switch</sub></td>
-  </tr>
-</table>
-
-Screenshots show the built-in demo catalogue (sample products and placeholder images) and sample inquiries and
-orders created against the Firebase emulators.
 
 <div dir="rtl">
 
-### בקצרה
+## מה המערכת עושה
 
-אתר בעברית לסטודיו של תמרה: פריטי אפוקסי, גבס ויודאיקה בעבודת יד ובהתאמה אישית, ולצדם מוצרים מודפסים
-דרך Printful. הלקוח בוחר מוצר, גוון והקדשה, ולחיצה אחת פותחת וואטסאפ עם הודעה מוכנה וקישור לפנייה. כל פנייה
-נשמרת עם קוד קצר ומופיעה באזור הניהול, שתמרה מפעילה מהטלפון: קטלוג, פניות, הזמנות, לקוחות, תזכורות, הודעות
-מוכנות ותוכן האתר. התשתית כולה על Google Cloud (Firebase App Hosting ו־Firestore), עם סביבת ייצור וסביבת תצוגה מקדימה.
+אתר בעברית לסטודיו של תמרה: פריטי אפוקסי, גבס ויודאיקה בעבודת יד ובהתאמה אישית, ולצדם מוצרים מודפסים דרך
+Printful. המבקר מדפדף בקטלוג, בוחר גוון והקדשה, ושולח את הבקשה לתמרה בוואטסאפ בלחיצה אחת. כל פנייה נשמרת עם
+קוד קצר (`TM-4K7Q`) ומגיעה לאזור הניהול, שתמרה מפעילה מהטלפון: קטלוג, פניות, הזמנות, לקוחות, תזכורות, הודעות
+מוכנות ותוכן האתר. התשתית כולה על Google Cloud (Firebase App Hosting ו־Firestore), עם סביבת ייצור וסביבת תצוגה
+מקדימה.
+
+<table dir="rtl">
+  <tr>
+    <th colspan="3" align="right">בשביל המבקר</th>
+  </tr>
+  <tr>
+    <td width="33%" valign="top" align="right"><b>קטלוג שאומר את האמת</b><br/>קטגוריות, מסננים, וכל פריט מסומן: עבודת יד, מוצר של ספק או הדפסה של Printful.</td>
+    <td width="33%" valign="top" align="right"><b>בוחרים ורואים מחיר</b><br/>רק גוונים שיש לתמרה במלאי לפי לוח החומרים, הקדשה לבחירה ומחיר שמתעדכן מיד.</td>
+    <td width="33%" valign="top" align="right"><b>לחיצה אחת לוואטסאפ</b><br/>הודעה מוכנה עם קישור לפנייה; עובד בטלפון, במחשב (קוד QR) ובדפדפן של אינסטגרם.</td>
+  </tr>
+  <tr>
+    <td valign="top" align="right"><b>הרשימה שלי</b><br/>שומרים פריטים במכשיר ושולחים אותם כפנייה אחת.</td>
+    <td valign="top" align="right"><b>בהתאמה אישית ולאירועים</b><br/>מתארים רעיון ותאריך, וזה מגיע כבקשה עם הערות.</td>
+    <td valign="top" align="right"><b>נגיש ופרטי</b><br/>עברית מימין לשמאל, מסכים שנבדקו ב־axe, הסכמה לעוגיות, GA4 רק אחרי הסכמה.</td>
+  </tr>
+  <tr>
+    <th colspan="3" align="right">בשביל תמרה</th>
+  </tr>
+  <tr>
+    <td valign="top" align="right"><b>היום, בטלפון</b><br/>פניות שלא נענו, אישורי עיצוב שממתינים, משלוחים השבוע ותפוסה חודשית.</td>
+    <td valign="top" align="right"><b>מפנייה להזמנה</b><br/>ציר סטטוסים, הצעת מחיר, המרה בלחיצה, תשלומים, משלוח, גורם מבצע ויומן פעולות.</td>
+    <td valign="top" align="right"><b>עורך הקטלוג</b><br/>תמונות מקודדות מחדש ל־AVIF ול־WebP בחמישה גדלים, קטגוריות, גוונים, פרסום או הסתרה.</td>
+  </tr>
+  <tr>
+    <td valign="top" align="right"><b>במילים שלה</b><br/>עורכת את טקסטי דף הבית, האודות, השאלות הנפוצות וההוראות לטיפול; הדפים המשפטיים מתמלאים בפרטי העסק שלה.</td>
+    <td valign="top" align="right"><b>התראות ומייל</b><br/>פניות חדשות, תזכורות כל 15 דקות וסיכום ב־07:00, בשקט בשעות המנוחה ובשבת.</td>
+    <td valign="top" align="right"><b>אפליקציה שעובדת גם בלי רשת</b><br/>אפליקציה במסך הבית עם התחברות Google; שינויים שנעשו בלי חיבור מסתנכרנים כשהטלפון חוזר לרשת.</td>
+  </tr>
+</table>
+
+## ארכיטקטורה
+
+אפליקציית Next.js 16 אחת על Firebase App Hosting מגישה את האתר, את אפליקציית הניהול (PWA) ואת כל נתיבי ה־API.
+הדפים הציבוריים אף פעם לא ניגשים ל־Firestore מהדפדפן: הם רכיבי שרת שקוראים דרך ה־Admin SDK. רק אזור הניהול
+משתמש ב־client SDK, וכללי האבטחה דורשים גם תביעת `role` וגם מסמך `staff/{uid}`.
 
 </div>
 
-## Architecture
-
-One Next.js 16 application on Firebase App Hosting serves the storefront, the admin PWA and every API route.
-Public pages never touch Firestore from the browser: they are server components reading through the Admin SDK.
-Only the admin uses the client SDK, and the security rules require both a `role` claim and a `staff/{uid}` document.
-
 ```mermaid
 flowchart LR
-  subgraph USERS["People"]
+  subgraph USERS["אנשים"]
     direction TB
-    V(["Visitor<br/>mobile browser"])
-    T(["Tamara<br/>admin PWA"])
+    V(["מבקר באתר<br/>דפדפן בטלפון"])
+    T(["תמרה<br/>אפליקציית ניהול<br/>PWA"])
   end
   subgraph AH["Firebase App Hosting · Cloud Run + CDN · europe-west4"]
     direction TB
-    PAGES["Server components<br/>public pages, 60 s cache"]
-    API["Route handlers<br/>/api/inquiries · /api/admin/* · /api/media"]
-    JOBS["/api/tasks/*<br/>reminders · digest · nightly"]
+    PAGES["רכיבי שרת<br/>דפים ציבוריים<br/>מטמון 60 שניות"]
+    API["מטפלי נתיבים<br/>/api/inquiries<br/>/api/admin/*<br/>/api/media"]
+    JOBS["/api/tasks/*<br/>תזכורות<br/>סיכום בוקר<br/>משימות לילה"]
   end
   subgraph GCP["Google Cloud · tamara-design"]
     direction TB
@@ -154,22 +100,22 @@ flowchart LR
   PF["Printful"]
   OUT["FCM Web Push<br/>Gmail API"]
   V --> PAGES
-  V -- "beacon" --> API
-  V -- "wa.me deep link" --> WA
-  T -- "Google sign-in" --> AUTH
-  T -- "client SDK, live" --> FS
-  T -- "photo upload" --> GCS
-  T -- "__session cookie" --> API
+  V -- "שליחת פנייה<br/>beacon" --> API
+  V -- "קישור ישיר<br/>wa.me" --> WA
+  T -- "התחברות<br/>Google" --> AUTH
+  T -- "client SDK<br/>בזמן אמת" --> FS
+  T -- "העלאת תמונות" --> GCS
+  T -- "עוגיית<br/>__session" --> API
   PAGES -- "Admin SDK" --> FS
   API --> FS
   API --> GCS
   API --> PLAT
   SCH -- "OIDC" --> JOBS
   JOBS --> FS
-  API -- "notify" --> OUT
-  JOBS -- "notify" --> OUT
-  API -- "draft orders" --> PF
-  PF -- "signed webhook" --> API
+  API -- "התראה" --> OUT
+  JOBS -- "התראה" --> OUT
+  API -- "טיוטות הזמנה" --> PF
+  PF -- "webhook<br/>חתום" --> API
   classDef person fill:#571e32,stroke:#391012,color:#fef7f6
   classDef app fill:#c88e90,stroke:#571e32,color:#391012
   classDef svc fill:#ebd2d1,stroke:#9a4f48,color:#391012
@@ -185,38 +131,44 @@ flowchart LR
   style GCP fill:#c88e9018,stroke:#b1716b
 ```
 
-### What runs where
+<div dir="rtl">
+
+### מה רץ איפה
+
+בדפדפן רצים רק איים אינטראקטיביים קטנים באתר ואפליקציית הניהול; כל השאר רץ בשרת, ומאחוריו שירותי Google Cloud.
+
+</div>
 
 ```mermaid
 flowchart LR
-  subgraph BR["Browser"]
+  subgraph BR["דפדפן"]
     direction TB
-    B1["Storefront islands<br/>options, my list, WhatsApp hand-off,<br/>consent, App Check token"]
-    B2["Admin PWA<br/>AdminShell and screens, Firestore client SDK,<br/>offline cache, service worker"]
+    B1["רכיבי לקוח באתר<br/>בחירת אפשרויות<br/>הרשימה שלי<br/>מעבר לוואטסאפ<br/>הסכמה לעוגיות<br/>App Check"]
+    B2["אפליקציית ניהול<br/>PWA<br/>AdminShell<br/>והמסכים<br/>מטמון לא מקוון<br/>Firestore client SDK<br/>service worker"]
   end
-  subgraph SV["Server · Next.js on Cloud Run"]
+  subgraph SV["שרת<br/>Next.js · Cloud Run"]
     direction TB
-    S1["Server components<br/>storefront, /i/token, legal pages"]
-    S2["Public API<br/>/api/inquiries · /api/media · /api/health"]
-    S3["Staff API<br/>/api/auth/session · /api/admin/*"]
-    S4["Machine API<br/>/api/tasks/* · /api/webhooks/printful"]
+    S1["רכיבי שרת<br/>חנות<br/>דפים משפטיים<br/>/i/token"]
+    S2["ממשק ציבורי<br/>/api/inquiries<br/>/api/media<br/>/api/health"]
+    S3["ממשק צוות<br/>/api/auth/session<br/>/api/admin/*"]
+    S4["ממשק מכונות<br/>/api/tasks/*<br/>/api/webhooks/printful"]
   end
   subgraph GC["Google Cloud"]
     direction TB
     G1[("Firestore")]
     G2[("Cloud Storage")]
-    G3["Auth · App Check · FCM"]
-    G4["Scheduler · Vertex AI<br/>Secret Manager"]
+    G3["Auth · FCM<br/>App Check"]
+    G4["Scheduler<br/>Vertex AI<br/>Secret Manager"]
   end
   B1 -- "HTML" --> S1
-  B1 -- "beacon" --> S2
-  B2 -- "fetch + cookie" --> S3
-  B2 -- "rules-checked reads, writes" --> G1
-  B2 -- "uploads" --> G2
-  B2 -- "sign-in, push token" --> G3
+  B1 -- "שליחת פנייה<br/>beacon" --> S2
+  B2 -- "בקשות עם עוגייה" --> S3
+  B2 -- "קריאה וכתיבה<br/>לפי כללי האבטחה" --> G1
+  B2 -- "העלאות" --> G2
+  B2 -- "התחברות<br/>אסימון התראות" --> G3
   S1 -- "Admin SDK" --> G1
   S2 --> G1
-  S2 -- "media proxy" --> G2
+  S2 -- "פרוקסי מדיה" --> G2
   S3 --> G2
   S3 --> G3
   G4 -- "OIDC" --> S4
@@ -234,58 +186,68 @@ flowchart LR
   style GC fill:#c88e9018,stroke:#b1716b
 ```
 
-### Inquiry flow
+<div dir="rtl">
+
+### זרימת פנייה
+
+מהלחיצה על הכפתור באתר ועד שתמרה רואה את הפנייה: השמירה וההתראה קורות בשרת באותה בקשה, והמבקר ממשיך לוואטסאפ.
+
+</div>
 
 ```mermaid
 sequenceDiagram
   autonumber
-  actor Visitor
+  actor Visitor as מבקר
   box rgba(200,142,144,0.15) Firebase App Hosting
     participant API as /api/inquiries
   end
   participant DB as Firestore
   participant WA as WhatsApp
-  participant Push as FCM and Gmail
-  actor Tamara
+  participant Push as FCM · Gmail
+  actor Tamara as תמרה
 
-  Visitor->>API: Tap "Ask on WhatsApp" (beacon: token, items, App Check)
-  Note over Visitor: Browser drew token TM-XXXX-…
+  Visitor->>API: לחיצה על הכפתור לשאול את תמרה בוואטסאפ<br/>beacon: token, items, App Check
+  Note over Visitor: הדפדפן הגריל אסימון<br/>TM-XXXX-…
   rect rgba(154,79,72,0.15)
-    Note over API: Origin, body cap, App Check,<br/>schema, rate limit
+    Note over API: בדיקת מקור, גודל, סכמה והגבלת קצב<br/>App Check
   end
-  API->>DB: Names and prices from published products
-  API->>DB: Create inquiries/{token}
-  API->>Push: notifyAdmin (unless quiet hours or Shabbat)
-  Push-->>Tamara: Web Push, e-mail if push reached no device
-  Visitor->>WA: wa.me with prepared text and /i/{token}
-  WA-->>Tamara: Chat with the link
-  Tamara->>DB: Admin: in talk, quote, convert to order
+  API->>DB: שמות ומחירים מהמוצרים שפורסמו
+  API->>DB: יצירת המסמך<br/>inquiries/{token}
+  API->>Push: notifyAdmin<br/>אלא אם שעות שקט או שבת
+  Push-->>Tamara: Web Push<br/>ומייל אם ההתראה לא הגיעה לאף מכשיר
+  Visitor->>WA: wa.me<br/>עם טקסט מוכן וקישור<br/>/i/{token}
+  WA-->>Tamara: שיחה עם הקישור
+  Tamara->>DB: ניהול: בשיחה, הצעת מחיר, המרה להזמנה
 ```
 
-### Infrastructure
+<div dir="rtl">
+
+### תשתית
+
+</div>
 
 ```mermaid
 flowchart LR
-  GH["GitHub<br/>main · develop"] -- "push" --> AH
+  GH["GitHub<br/>main · develop"] -- "דחיפה" --> AH
   subgraph AH["App Hosting · europe-west4"]
     direction TB
-    PROD["production<br/>tamara-design.biz"]
-    PREV["preview<br/>hosted.app"]
+    PROD["ייצור<br/>tamara-design.biz"]
+    PREV["תצוגה מקדימה<br/>hosted.app"]
   end
   subgraph DATA["europe-west4"]
     direction TB
-    FSD[("Firestore (default)<br/>PITR + daily backup")]
+    FSD[("Firestore (default)<br/>שחזור לנקודת זמן<br/>וגיבוי יומי")]
     FSP[("Firestore preview")]
-    BKT[("Buckets<br/>firebasestorage.app · -media")]
+    BKT[("דליי אחסון<br/>firebasestorage.app<br/>tamara-design-media")]
   end
-  SCH["Cloud Scheduler<br/>every 15 min · 07:00 · 03:00"] -- "OIDC as tamara-tasks" --> PROD
+  SCH["Cloud Scheduler<br/>כל 15 דקות<br/>07:00 · 03:00"] -- "OIDC<br/>בזהות<br/>tamara-tasks" --> PROD
   CT["Cloud Tasks<br/>europe-west1"] -. "OIDC" .-> PROD
   PROD --> FSD
   PREV --> FSP
   PROD --> BKT
   PREV --> BKT
-  SM["Secret Manager<br/>8 secrets"] -. "runtime" .-> AH
-  MON["Uptime check · alert<br/>budget"] -. "/api/health" .-> PROD
+  SM["Secret Manager<br/>שמונה סודות"] -. "בזמן ריצה" .-> AH
+  MON["בדיקת זמינות<br/>התראה ותקציב"] -. "/api/health" .-> PROD
   classDef run fill:#c88e90,stroke:#571e32,color:#391012
   classDef store fill:#fef7f6,stroke:#571e32,color:#391012
   classDef svc fill:#ebd2d1,stroke:#9a4f48,color:#391012
@@ -298,25 +260,29 @@ flowchart LR
   style DATA fill:#c88e9018,stroke:#b1716b
 ```
 
-Both backends run as the `tamara-app` service account; `tamara-tasks` holds no roles and only signs the OIDC tokens
-the task routes check. Details, service accounts and the security model:
-[docs/system/infrastructure.md](docs/system/infrastructure.md).
+<div dir="rtl">
+
+שתי סביבות השרת רצות בחשבון השירות `tamara-app`; לחשבון `tamara-tasks` אין שום תפקיד, והוא רק חותם על אסימוני
+ה־OIDC שנתיבי המשימות בודקים. ההתראות ועיבוד התמונות רצים בתוך הבקשה עצמה, לא דרך תור Cloud Tasks. פרטים, חשבונות
+שירות ומודל האבטחה: [docs/system/infrastructure.md](docs/system/infrastructure.md).
+
+</div>
 
 <details>
-<summary><b>Data model</b> (entity relationships)</summary>
+<summary dir="rtl"><b>מודל הנתונים</b> (קשרים בין ישויות)</summary>
 
 ```mermaid
 erDiagram
-  CATEGORY ||--o{ PRODUCT : groups
-  MATERIAL ||--o{ PRODUCT : "available colours"
-  PRODUCT ||--o{ INQUIRY_ITEM : "requested as"
-  INQUIRY ||--|{ INQUIRY_ITEM : contains
-  CUSTOMER |o--o{ INQUIRY : sends
-  INQUIRY ||--o| ORDER : "converts to (same id)"
-  CUSTOMER ||--o{ ORDER : places
-  STAFF ||--o{ ADMIN_EVENT : records
-  STAFF ||--o{ PUSH_TOKEN : "devices"
-  CONTENT_PAGE ||--o{ ADMIN_EVENT : "logged edits"
+  CATEGORY ||--o{ PRODUCT : "מקבצת"
+  MATERIAL ||--o{ PRODUCT : "גוונים זמינים"
+  PRODUCT ||--o{ INQUIRY_ITEM : "נבחר בפנייה"
+  INQUIRY ||--|{ INQUIRY_ITEM : "מכילה"
+  CUSTOMER |o--o{ INQUIRY : "שולח"
+  INQUIRY ||--o| ORDER : "הופכת להזמנה באותו מזהה"
+  CUSTOMER ||--o{ ORDER : "מזמין"
+  STAFF ||--o{ ADMIN_EVENT : "רושם"
+  STAFF ||--o{ PUSH_TOKEN : "מכשירים"
+  CONTENT_PAGE ||--o{ ADMIN_EVENT : "עריכות מתועדות"
 
   PRODUCT {
     string id PK
@@ -333,13 +299,13 @@ erDiagram
     string source "product, list, custom, events, manual"
   }
   ORDER {
-    string id PK "the inquiry id"
-    string stage "awaiting_design_approval to completed"
+    string id PK "מזהה הפנייה"
+    string stage "awaiting_design_approval ... completed"
     number agreedPrice
-    string fulfiller "tamara or printful"
+    string fulfiller "tamara / printful"
   }
   CUSTOMER {
-    string id PK "tel-E164 digits"
+    string id PK "tel-E164"
     string phone "E.164"
   }
   CATEGORY {
@@ -356,7 +322,7 @@ erDiagram
   }
   STAFF {
     string uid PK
-    string role "owner or support"
+    string role "owner / support"
   }
   PUSH_TOKEN {
     string token "FCM"
@@ -369,23 +335,27 @@ erDiagram
   INQUIRY_ITEM {
     string productId FK
     string productName
-    map choices "colour, dedication"
+    map choices "גוון, הקדשה"
     int qty
   }
 ```
 
-Plus `settings/main`, `messageTemplates`, `rateLimits` (server only, TTL) and `printfulEvents`. Full model and access
-matrix: [docs/system/data.md](docs/system/data.md) · fields: [docs/data-model.md](docs/data-model.md).
+<div dir="rtl">
+
+ובנוסף `settings/main`, `messageTemplates`, `rateLimits` (בשרת בלבד, עם TTL) ו־`printfulEvents`. המודל המלא
+ומטריצת ההרשאות: [docs/system/data.md](docs/system/data.md) · השדות: [docs/data-model.md](docs/data-model.md).
+
+</div>
 
 </details>
 
 <details>
-<summary><b>Inquiry and order life cycles</b> (state machines)</summary>
+<summary dir="rtl"><b>מחזור החיים של פנייה והזמנה</b> (מכונות מצבים)</summary>
 
 ```mermaid
 stateDiagram-v2
   direction LR
-  state "Inquiry" as inquiry {
+  state "פנייה" as inquiry {
     direction LR
     [*] --> opened_whatsapp
     [*] --> new
@@ -399,7 +369,7 @@ stateDiagram-v2
     quoted --> lost
     lost --> in_talk
   }
-  state "Order" as order {
+  state "הזמנה" as order {
     direction LR
     awaiting_design_approval --> awaiting_payment
     awaiting_payment --> in_production
@@ -408,33 +378,37 @@ stateDiagram-v2
     delivered --> completed
     in_production --> cancelled
   }
-  won --> awaiting_design_approval : convert
+  won --> awaiting_design_approval : המרה
   classDef closed fill:#571e32,stroke:#391012,color:#fef7f6
   classDef open fill:#c88e90,stroke:#571e32,color:#391012
   class won, lost, completed, cancelled closed
   class opened_whatsapp, new, in_talk, quoted, awaiting_design_approval, awaiting_payment, in_production, ready, delivered open
 ```
 
-Simplified: waiting inquiries can also be quoted, won or lost directly, untouched WhatsApp inquiries close after 7
-days, and any open order can be cancelled. Every transition: [docs/system/data.md](docs/system/data.md#life-cycles).
+<div dir="rtl">
+
+בפישוט: פניות ממתינות יכולות לעבור גם ישירות להצעת מחיר, לזכייה או להפסד, פניות וואטסאפ שלא טופלו נסגרות אחרי 7
+ימים, וכל הזמנה פתוחה אפשר לבטל. כל המעברים: [docs/system/data.md](docs/system/data.md#life-cycles).
+
+</div>
 
 </details>
 
 <details>
-<summary><b>Security model</b> (trust boundaries)</summary>
+<summary dir="rtl"><b>מודל האבטחה</b> (גבולות אמון)</summary>
 
 ```mermaid
 flowchart LR
-  VIS(["Visitor"]) --> G1{{"Origin · App Check<br/>schema · rate limit"}}
-  ADM(["Staff browser"]) --> G2{{"Origin · session cookie<br/>role claim · allowlist"}}
-  ADM -- "client SDK" --> RULES{{"Firestore rules<br/>role claim + staff/uid"}}
-  SCH(["Scheduler, Tasks"]) --> G3{{"OIDC token<br/>tamara-tasks"}}
-  PF(["Printful"]) --> G4{{"HMAC signature"}}
-  G1 --> SRV["Server code<br/>Admin SDK as tamara-app"]
+  VIS(["מבקר"]) --> G1{{"מקור · סכמה<br/>הגבלת קצב<br/>App Check"}}
+  ADM(["דפדפן צוות"]) --> G2{{"מקור<br/>עוגיית סשן<br/>תביעת תפקיד<br/>רשימת מורשים"}}
+  ADM -- "client SDK" --> RULES{{"Firestore rules<br/>תביעת תפקיד ומסמך<br/>staff/uid"}}
+  SCH(["Scheduler, Tasks"]) --> G3{{"אסימון<br/>OIDC<br/>tamara-tasks"}}
+  PF(["Printful"]) --> G4{{"חתימת<br/>HMAC"}}
+  G1 --> SRV["קוד השרת<br/>Admin SDK<br/>tamara-app"]
   G2 --> SRV
   G3 --> SRV
   G4 --> SRV
-  SRV --> FS[("Firestore · Storage")]
+  SRV --> FS[("Firestore<br/>Storage")]
   RULES --> FS
   classDef person fill:#571e32,stroke:#391012,color:#fef7f6
   classDef guard fill:#9a4f48,stroke:#391012,color:#fef7f6
@@ -446,25 +420,30 @@ flowchart LR
   class FS store
 ```
 
-Default-deny rules; `staff` and `rateLimits` are server-only; an order's `token` and `createdAt` are immutable; no
-personal data in logs; secrets only in Secret Manager. More: [docs/system/infrastructure.md](docs/system/infrastructure.md#trust-boundaries).
+<div dir="rtl">
+
+כללים שחוסמים כברירת מחדל; `staff` ו־`rateLimits` נגישים רק לשרת; השדות `token` ו־`createdAt` של הזמנה אינם
+ניתנים לשינוי; אין מידע אישי ביומנים; סודות רק ב־Secret Manager. עוד:
+[docs/system/infrastructure.md](docs/system/infrastructure.md#trust-boundaries).
+
+</div>
 
 </details>
 
 <details>
-<summary><b>CI and deployment</b></summary>
+<summary dir="rtl"><b>אינטגרציה רציפה ופריסה</b> (CI)</summary>
 
 ```mermaid
 flowchart LR
-  PR["Pull request"] --> CI
+  PR["בקשת מיזוג<br/>Pull request"] --> CI
   subgraph CI["GitHub Actions"]
     direction TB
-    I["pnpm install --frozen-lockfile"] --> L["lint"] --> TC["typecheck"] --> U["unit tests"] --> R["rules and media tests"] --> B["next build"]
+    I["pnpm install<br/>--frozen-lockfile"] --> L["lint"] --> TC["typecheck"] --> U["בדיקות יחידה"] --> R["בדיקות כללים ומדיה"] --> B["next build"]
   end
-  CI -->|merge| DEV["develop"]
-  CI -->|merge| MAIN["main"]
-  DEV -->|"App Hosting rollout"| PREV["Preview backend<br/>Firestore: preview"]
-  MAIN -->|"App Hosting rollout"| PROD["Production backend<br/>tamara-design.biz"]
+  CI -->|"מיזוג"| DEV["develop"]
+  CI -->|"מיזוג"| MAIN["main"]
+  DEV -->|"פריסה<br/>App Hosting"| PREV["תצוגה מקדימה<br/>Firestore preview"]
+  MAIN -->|"פריסה<br/>App Hosting"| PROD["ייצור<br/>tamara-design.biz"]
   PROD --> H["/api/health"]
   classDef step fill:#c88e90,stroke:#571e32,color:#391012
   classDef env fill:#ebd2d1,stroke:#9a4f48,color:#391012
@@ -473,42 +452,54 @@ flowchart LR
   style CI fill:#c88e9018,stroke:#b1716b
 ```
 
-App Hosting builds and rolls out on every push: `main` to production, `develop` to preview. `apphosting.yaml` holds
-runtime settings and Secret Manager references; `apphosting.preview.yaml` overrides the database, URLs, auth domain
-and OIDC audience for preview. Security rules and indexes are deployed separately. One-time project setup is scripted
-in `infra/setup.sh`. Runbook: [docs/deployment.md](docs/deployment.md).
+<div dir="rtl">
+
+App Hosting בונה ופורס בכל דחיפה: `main` לייצור, `develop` לתצוגה המקדימה. הקובץ `apphosting.yaml` מחזיק את
+הגדרות זמן הריצה ואת ההפניות ל־Secret Manager; הקובץ `apphosting.preview.yaml` דורס לתצוגה המקדימה את מסד הנתונים,
+הכתובות, דומיין ההתחברות וקהל ה־OIDC. כללי האבטחה והאינדקסים נפרסים בנפרד. הקמת הפרויקט החד־פעמית כתובה בסקריפט
+`infra/setup.sh`. מדריך הפעלה: [docs/deployment.md](docs/deployment.md).
+
+</div>
 
 </details>
 
-## System guide
+<div dir="rtl">
 
-The full visual tour, every diagram checked against the code:
+## מדריך המערכת
 
-| Guide | Diagrams |
+הסיור החזותי המלא, וכל תרשים נבדק מול הקוד (המדריך עצמו באנגלית):
+
+| מדריך | תרשימים |
 |---|---|
-| [Overview](docs/system/README.md) | System context, colour key, pieces built but not wired yet |
-| [Frontend](docs/system/frontend.md) | Public and admin route maps, data access, component layers, visitor journey, admin navigation |
-| [Backend](docs/system/backend.md) | All 20 route handlers and their guards; sequences for inquiries, sign-in, photos and publish, site copy, Web Push, scheduled jobs, Printful |
-| [Infrastructure](docs/system/infrastructure.md) | Google Cloud topology, environments, delivery pipeline, service accounts, secrets, trust boundaries |
-| [Data](docs/system/data.md) | Entity relationships, access matrix, inquiry, order, Printful and product state machines, storage layout |
+| [סקירה](docs/system/README.md) | הקשר המערכת, מקרא צבעים, רכיבים שנבנו ועדיין לא חוברו |
+| [צד לקוח](docs/system/frontend.md) | מפות הנתיבים של האתר ושל הניהול, גישה לנתונים, שכבות רכיבים, מסע המבקר, הניווט בניהול |
+| [צד שרת](docs/system/backend.md) | כל 20 מטפלי הנתיבים וההגנות שלהם; רצפים לפניות, התחברות, תמונות ופרסום, טקסטי האתר, Web Push, משימות מתוזמנות, Printful |
+| [תשתית](docs/system/infrastructure.md) | הטופולוגיה ב־Google Cloud, סביבות, צינור הפריסה, חשבונות שירות, סודות, גבולות אמון |
+| [נתונים](docs/system/data.md) | קשרים בין ישויות, מטריצת הרשאות, מכונות המצבים של פנייה, הזמנה, Printful ומוצר, מבנה האחסון |
 
-## Tech stack
+שני נתיבים קיימים בקוד אבל עדיין לא מחוברים לשום כפתור בניהול: עוזר כתיבת המוצר (Vertex AI Gemini) והכנסת הזמנה לתור
+של Printful. גם יעדי Cloud Tasks מוכנים, אבל אף קוד עוד לא שולח אליהם משימות. המדריך מסמן את כל אלה כרכיבים שנבנו
+ועדיין לא חוברו.
 
-| Area | Choice |
+## טכנולוגיות
+
+| תחום | בחירה |
 |---|---|
-| Framework | Next.js 16 (App Router, standalone output), React 19, TypeScript 6 |
-| Styling | Tailwind CSS 4 with design tokens; Frank Ruhl Libre and IBM Plex Sans Hebrew |
-| Validation | Zod 4 schemas shared by server, admin and tests (`src/core/schemas`) |
-| Data | Cloud Firestore (two databases: production and preview), Cloud Storage |
-| Auth | Firebase Authentication (Google), custom `role` claims, staff allowlist |
-| Background work | Cloud Scheduler calling OIDC-protected `/api/tasks/*` routes; a Cloud Tasks queue for task targets |
-| Integrations | WhatsApp deep links, Printful, Gmail API (keyless domain-wide delegation), Web Push (FCM), Vertex AI, reCAPTCHA Enterprise App Check |
-| Hosting | Firebase App Hosting (Cloud Run + CDN), Secret Manager |
-| Testing | Vitest, `@firebase/rules-unit-testing`, Playwright with axe-core |
+| מסגרת | Next.js 16 (App Router, standalone output), React 19, TypeScript 6 |
+| עיצוב | Tailwind CSS 4 עם design tokens; הגופנים Frank Ruhl Libre ו־IBM Plex Sans Hebrew |
+| אימות נתונים | סכמות Zod 4 משותפות לשרת, לניהול ולבדיקות (`src/core/schemas`) |
+| נתונים | Cloud Firestore (שני מסדי נתונים: ייצור ותצוגה מקדימה), Cloud Storage |
+| הזדהות | Firebase Authentication (Google), תביעות `role` מותאמות, רשימת צוות מורשה |
+| עבודת רקע | Cloud Scheduler שקורא לנתיבי `/api/tasks/*` המוגנים ב־OIDC; תור Cloud Tasks ליעדי משימות |
+| אינטגרציות | קישורי WhatsApp, Printful, Gmail API (האצלה בכל הדומיין בלי מפתח), Web Push (FCM), Vertex AI, reCAPTCHA Enterprise App Check |
+| אירוח | Firebase App Hosting (Cloud Run + CDN), Secret Manager |
+| בדיקות | Vitest, `@firebase/rules-unit-testing`, Playwright עם axe-core |
 
-## Getting started
+## התחלה מהירה
 
-Requirements: Node 22, pnpm 10 (`corepack enable`), Java 21 for the Firebase emulators.
+דרישות: Node 22, pnpm 10 (`corepack enable`), Java 21 לאמולטורים של Firebase.
+
+</div>
 
 ```bash
 pnpm install
@@ -516,28 +507,32 @@ cp .env.example .env.local     # emulator defaults; no real credentials needed
 pnpm dev:all                   # emulators + sample data + dev server on http://localhost:3000
 ```
 
-`pnpm dev:all` starts the Firestore, Auth and Storage emulators under project `demo-tamara`, seeds the sample
-catalogue (`scripts/seed.ts`, which refuses to run against a real project) and starts `next dev`. Sign in to
-`/admin` with an emulator Google account whose address is listed in `ADMIN_EMAILS`.
+<div dir="rtl">
 
-To see the public site without emulators, run it in demo mode: `DEMO_DATA=1 pnpm dev`. Inquiries are then kept in
-memory and the admin is disabled.
+`pnpm dev:all` מפעיל את האמולטורים של Firestore, Auth ו־Storage תחת הפרויקט `demo-tamara`, טוען את קטלוג הדוגמה
+(`scripts/seed.ts`, שמסרב לרוץ מול פרויקט אמיתי) ומפעיל את `next dev`. נכנסים ל־`/admin` עם חשבון Google של
+האמולטור שהכתובת שלו מופיעה ב־`ADMIN_EMAILS`.
 
-| Script | What it does |
+כדי לראות את האתר הציבורי בלי אמולטורים, מריצים אותו במצב הדגמה: `DEMO_DATA=1 pnpm dev`. הפניות נשמרות אז בזיכרון
+ואזור הניהול כבוי.
+
+| סקריפט | מה הוא עושה |
 |---|---|
-| `pnpm dev` | Next.js dev server only |
-| `pnpm dev:all` | Emulators, seed and dev server |
-| `pnpm emulators` | Firebase emulators on their own |
-| `pnpm seed` | Load sample data into the running emulator |
-| `pnpm build` / `pnpm start` | Production build and server |
+| `pnpm dev` | שרת הפיתוח של Next.js בלבד |
+| `pnpm dev:all` | אמולטורים, נתוני דוגמה ושרת פיתוח |
+| `pnpm emulators` | האמולטורים של Firebase לבדם |
+| `pnpm seed` | טעינת נתוני דוגמה לאמולטור שרץ |
+| `pnpm build` / `pnpm start` | בנייה ושרת לייצור |
 | `pnpm lint` / `pnpm typecheck` | ESLint, `tsc --noEmit` |
-| `pnpm test` | Unit tests (Vitest) |
-| `pnpm test:rules` | Firestore and Storage security rules against the emulators |
-| `pnpm test:media` | Image pipeline against the Storage emulator |
-| `pnpm e2e` | Playwright at 360px and desktop against emulators and seeded data |
-| `pnpm build:print` | Regenerate the print textures and ornaments in `public/print` |
+| `pnpm test` | בדיקות יחידה (Vitest) |
+| `pnpm test:rules` | כללי האבטחה של Firestore ו־Storage מול האמולטורים |
+| `pnpm test:media` | צינור התמונות מול האמולטור של Storage |
+| `pnpm e2e` | Playwright ברוחב 360px ובמחשב, מול האמולטורים ונתוני הדוגמה |
+| `pnpm build:print` | יצירה מחדש של טקסטורות ההדפסה והעיטורים ב־`public/print` |
 
-## Project structure
+## מבנה הפרויקט
+
+</div>
 
 ```
 src/
@@ -557,37 +552,50 @@ graphics/              generators for the editorial illustrations
 docs/                  system guide, product plan, architecture, data model, deployment, legal drafts
 ```
 
-## Testing
+<div dir="rtl">
 
-| Layer | Tooling | Tests |
-|---|---|---|
-| Unit | Vitest | 491 passing, 3 skipped |
-| Security rules | Firestore and Storage emulators | 32 |
-| Media pipeline | Storage emulator | 3 |
-| End-to-end | Playwright at 360px and 1280px, axe-core on every screen | 92 |
-
-Counts for the emulator and Playwright suites are from the last full run (5 December 2026). Style guards
-(`src/components/ui/guard.test.ts`, `src/features/guard.test.ts`) fail the unit tests on physical CSS directions,
-hex colours, shadows, gradients and other breaches of the design contract.
-
-## Documentation
-
-| Document | Contents |
+| תיקייה | מה יש בה |
 |---|---|
-| [System guide](docs/system/README.md) | Diagrams of the whole system: frontend, backend, infrastructure, data |
-| [Architecture](docs/architecture.md) | Runtime components, request paths, security model |
-| [Data model](docs/data-model.md) | Firestore collections, indexes, security rules, storage layout |
-| [Deployment](docs/deployment.md) | Environments, secrets, rollout, scheduled jobs, rollback |
-| [Requirements](docs/00-requirements.md) | Original client requirements (Hebrew) |
-| [Product plan](docs/01-strategy-and-ux.md) | Strategy, UX and page-by-page spec (Hebrew), with docs 02 to 10 |
-| [Design contract](docs/02-brand-design-system.md) | Palette, type, components and rules for every screen |
-| [Legal drafts](docs/legal/README.md) | Terms, returns, privacy, accessibility and consent texts (Hebrew, pending legal review) |
-| [Hand-over](docs/handover.md) | Everything left before handing the site to Tamara (Hebrew) |
-| [Changelog](CHANGELOG.md) | Version history |
+| `src/app/(site)` | הדפים הציבוריים: בית, חנות, קטגוריה, מוצר, רשימה, התאמה אישית, אירועים, הסטודיו והדפים המשפטיים |
+| `src/app/admin` | אפליקציית הניהול: היום, פניות, הזמנות, קטלוג, קטגוריות, חומרים, לקוחות, הודעות, הגדרות, תוכן האתר |
+| `src/app/api` | פניות, סשן התחברות, פרוקסי מדיה, פעולות ניהול, משימות, webhooks, בדיקת תקינות |
+| `src/features` | הלוגיקה לפי תחום: קטלוג, פניות, ניהול, מדיה, התראות, Printful, AI, משימות, הסכמה, SEO, תוכן |
+| `src/core` | סכמות, שכבת הנתונים, הזדהות, הגדרת Firebase, אימות משימות, לוגיקת וואטסאפ וטלפונים |
+| `e2e`, `infra`, `scripts` | בדיקות Playwright, סקריפט ההקמה ב־GCP ובדיקות הכללים, סקריפטי עזר |
 
-Original artwork, raw illustration sheets and the first prototype are attached to the
-[v1.0.0 release](https://github.com/danielhanoka-ui/tamara-studio/releases/tag/v1.0.0) rather than stored in the repository.
+## בדיקות
 
-## License
+| שכבה | כלים | בדיקות |
+|---|---|---|
+| יחידה | Vitest | 491 עוברות, 3 מדולגות |
+| כללי אבטחה | אמולטורים של Firestore ו־Storage | 32 |
+| צינור תמונות | אמולטור Storage | 3 |
+| מקצה לקצה | Playwright ברוחב 360px ו־1280px, axe-core בכל מסך | 92 |
 
-Proprietary. Copyright (c) 2026. All rights reserved. See [LICENSE](LICENSE).
+המספרים של חבילות האמולטור וה־Playwright הם מהריצה המלאה האחרונה (5 בדצמבר 2026). בדיקות שמירה על הסגנון
+(`src/components/ui/guard.test.ts`, `src/features/guard.test.ts`) מכשילות את בדיקות היחידה כשמופיעים כיווני CSS
+פיזיים, צבעי hex, צללים, מעברי צבע והפרות אחרות של חוזה העיצוב.
+
+## תיעוד
+
+| מסמך | תוכן |
+|---|---|
+| [מדריך המערכת](docs/system/README.md) | תרשימים של כל המערכת: צד לקוח, צד שרת, תשתית, נתונים |
+| [ארכיטקטורה](docs/architecture.md) | רכיבי זמן הריצה, מסלולי בקשות, מודל האבטחה |
+| [מודל הנתונים](docs/data-model.md) | אוספי Firestore, אינדקסים, כללי אבטחה, מבנה האחסון |
+| [פריסה](docs/deployment.md) | סביבות, סודות, פריסה, משימות מתוזמנות, חזרה לאחור |
+| [דרישות](docs/00-requirements.md) | דרישות הלקוחה המקוריות (עברית) |
+| [תוכנית המוצר](docs/01-strategy-and-ux.md) | אסטרטגיה, חוויית משתמש ואפיון דף אחר דף (עברית), יחד עם מסמכים 02 עד 10 |
+| [חוזה העיצוב](docs/02-brand-design-system.md) | פלטה, טיפוגרפיה, רכיבים וכללים לכל מסך |
+| [טיוטות משפטיות](docs/legal/README.md) | תקנון, החזרות, פרטיות, נגישות ונוסחי הסכמה (עברית, ממתינות לבדיקה משפטית) |
+| [מסירה](docs/handover.md) | כל מה שנשאר לפני מסירת האתר לתמרה (עברית) |
+| [יומן שינויים](CHANGELOG.md) | היסטוריית גרסאות |
+
+היצירות המקוריות, גיליונות האיורים הגולמיים ואב הטיפוס הראשון מצורפים
+[לגרסה v1.0.0](https://github.com/danielhanoka-ui/tamara-studio/releases/tag/v1.0.0) ולא שמורים במאגר.
+
+## רישיון
+
+קנייני. כל הזכויות שמורות (c) 2026. ראו [LICENSE](LICENSE).
+
+</div>

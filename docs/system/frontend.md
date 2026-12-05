@@ -265,10 +265,3 @@ flowchart LR
 A notification tap opens the matching `/admin/...` screen through the service worker (`notificationclick` focuses an
 open admin window or opens one). Settings is also where each phone turns Web Push on ("הפעלת התראות בטלפון הזה")
 and sends itself a test; see [Backend: Web Push activation](backend.md#web-push-activation).
-
-## Screens for reference
-
-| Public | Admin |
-|---|---|
-| ![Home](../screenshots/home-desktop.png) | ![Today](../screenshots/admin-today.png) |
-| ![Product](../screenshots/product-desktop.png) | ![Inquiry](../screenshots/admin-inquiry.png) |
