@@ -1,49 +1,52 @@
-# Infrastructure
+<div dir="rtl">
 
-Everything runs in one Google Cloud project, `tamara-design` (Firebase on the Blaze plan). Firebase App Hosting
-builds the Next.js app from GitHub and runs it on Cloud Run behind its CDN, as two backends: production from `main`
-and preview from `develop`. Data sits in `europe-west4` (Netherlands): Firestore with two databases, two Cloud
-Storage buckets, Vertex AI. Cloud Tasks is the one exception, in `europe-west1`, because it is not offered in
-`europe-west4`. Two service accounts split the roles: `tamara-app` is the runtime identity that calls every Google
-API, `tamara-tasks` holds no roles and only signs the OIDC tokens that Cloud Scheduler and Cloud Tasks present to
-`/api/tasks/*`. Secrets come from Secret Manager at runtime; [`infra/setup.sh`](../../infra/setup.sh) creates every
-resource idempotently.
+# תשתית
 
-[System guide](README.md) · [Frontend](frontend.md) · [Backend](backend.md) · **Infrastructure** · [Data](data.md)
+הכול רץ בפרויקט Google Cloud אחד, `tamara-design` (פרויקט Firebase בתוכנית Blaze בתשלום). Firebase App Hosting
+בונה את אפליקציית Next.js מ-GitHub ומריץ אותה על Cloud Run מאחורי ה-CDN שלו, בשני backends: ייצור מהענף `main`
+ותצוגה מקדימה מהענף `develop`. הנתונים יושבים ב-`europe-west4` (הולנד): Firestore עם שני מסדי נתונים, שני דליי
+Cloud Storage ו-Vertex AI. החריג היחיד הוא Cloud Tasks, שנמצא ב-`europe-west1` כי הוא לא זמין ב-`europe-west4`.
+שני חשבונות שירות מחלקים ביניהם את התפקידים: `tamara-app` הוא זהות הריצה שקוראת לכל ממשקי Google, ול-`tamara-tasks`
+אין שום תפקיד, והוא רק חותם על טוקני ה-OIDC ש-Cloud Scheduler ו-Cloud Tasks מציגים מול `/api/tasks/*`. הסודות
+נטענים מ-Secret Manager בזמן ריצה; [`infra/setup.sh`](../../infra/setup.sh) יוצר כל משאב באופן אידמפוטנטי.
 
-## Topology
+[מדריך המערכת](README.md) · [צד הלקוח](frontend.md) · [צד השרת](backend.md) · **תשתית** · [נתונים](data.md)
+
+## טופולוגיה
+
+</div>
 
 ```mermaid
 flowchart LR
   GH["GitHub<br/>danielhanuka/tamara-design"]
-  U(["Visitors and Tamara"])
+  U(["מבקרים ותמרה"])
   subgraph AH["Firebase App Hosting · europe-west4"]
     direction TB
-    CDN["CDN + custom domain<br/>tamara-design.biz"]
-    PROD["Backend: production<br/>branch main · Cloud Run<br/>1 vCPU, 512 MiB, 0 to 4 instances"]
-    PREV["Backend: preview<br/>branch develop · Cloud Run<br/>tamara-preview--...hosted.app"]
+    CDN["CDN<br/>ודומיין מותאם<br/>tamara-design.biz"]
+    PROD["שרת הייצור<br/>מהענף<br/>main · Cloud Run<br/>1 vCPU · 512 MiB<br/>בין 0 ל-4 מופעים"]
+    PREV["שרת התצוגה המקדימה<br/>מהענף<br/>develop · Cloud Run<br/>tamara-preview--...hosted.app"]
   end
-  subgraph DATA["Data · europe-west4"]
+  subgraph DATA["נתונים<br/>europe-west4"]
     direction TB
-    FSD[("Firestore (default)<br/>PITR 7 days, daily backups")]
-    FSP[("Firestore preview<br/>PITR 7 days, daily backups")]
-    UPL[("tamara-design.firebasestorage.app<br/>uploads/, private, 30-day lifecycle")]
-    MED[("tamara-design-media<br/>image variants")]
+    FSD[("Firestore (default)<br/>PITR<br/>שחזור עד 7 ימים אחורה<br/>גיבויים יומיים")]
+    FSP[("Firestore preview<br/>PITR<br/>שחזור עד 7 ימים אחורה<br/>גיבויים יומיים")]
+    UPL[("tamara-design.firebasestorage.app<br/>uploads/<br/>פרטי, נמחק אחרי 30 יום")]
+    MED[("tamara-design-media<br/>גרסאות תמונה")]
   end
-  subgraph ASYNC["Background"]
+  subgraph ASYNC["רקע"]
     direction TB
     SCH["Cloud Scheduler · europe-west4<br/>reminders · digest · nightly"]
-    CT["Cloud Tasks queue tamara-tasks<br/>europe-west1"]
+    CT["תור<br/>Cloud Tasks · tamara-tasks<br/>europe-west1"]
   end
-  subgraph SVC["Platform services"]
+  subgraph SVC["שירותי פלטפורמה"]
     direction TB
     SM["Secret Manager"]
-    AUTH["Firebase Auth<br/>Google provider"]
+    AUTH["Firebase Auth<br/>ספק הזהות<br/>Google"]
     AC["App Check<br/>reCAPTCHA Enterprise"]
     VX["Vertex AI Gemini<br/>europe-west4"]
     FCM["Firebase Cloud Messaging"]
   end
-  GH -- "push to main / develop" --> AH
+  GH -- "דחיפה לענף<br/>main / develop" --> AH
   U --> CDN --> PROD
   U --> PREV
   PROD --> FSD
@@ -53,7 +56,7 @@ flowchart LR
   PREV --> UPL
   PREV --> MED
   SCH -- "OIDC" --> PROD
-  CT -. "OIDC (targets ready)" .-> PROD
+  CT -. "OIDC<br/>היעדים מוכנים" .-> PROD
   PROD --> SVC
   classDef ext fill:#571e32,stroke:#391012,color:#fef7f6
   classDef run fill:#c88e90,stroke:#571e32,color:#391012
@@ -69,45 +72,49 @@ flowchart LR
   style SVC fill:#c88e9018,stroke:#b1716b
 ```
 
-Both backends share the project, the buckets, the secrets and the `tamara-app` identity; each has its own Firestore
-database and address. Gmail (Google Workspace, `admin@tamara-design.biz`) and Printful sit outside the project and are
-covered under [identities](#service-accounts-and-what-they-can-call) and the [backend flows](backend.md).
+<div dir="rtl">
 
-## Environments
+שני ה-backends חולקים את הפרויקט, את הדליים, את הסודות ואת הזהות `tamara-app`; לכל אחד מסד נתונים משלו ב-Firestore
+וכתובת משלו. Gmail (חשבון Google Workspace, `admin@tamara-design.biz`) ו-Printful נמצאים מחוץ לפרויקט, ומתוארים
+בפרק [הזהויות](#חשבונות-שירות-ומה-הם-רשאים-לקרוא) ובתהליכים של [צד השרת](backend.md).
 
-| | Production | Preview | Local |
+## סביבות
+
+| | ייצור | תצוגה מקדימה | מקומית |
 |---|---|---|---|
-| Branch | `main` | `develop` | any |
-| Runtime | App Hosting backend, `europe-west4` | App Hosting backend, environment name `preview` | `next dev` |
-| Config | `apphosting.yaml` | `apphosting.yaml` + `apphosting.preview.yaml` | `.env.local` from `.env.example` |
-| Address | https://tamara-design.biz | `https://tamara-preview--tamara-design.europe-west4.hosted.app` | http://localhost:3000 |
-| Firestore | `(default)` | `preview` | emulator, project `demo-tamara` |
-| Storage | `tamara-design.firebasestorage.app`, `tamara-design-media` | same buckets | Storage emulator |
-| Auth domain | `tamara-design.biz` (proxied `/__/auth`) | its own `hosted.app` address | Auth emulator |
-| OIDC audience | `https://tamara-design.biz` | the preview address | `x-dev-task-secret` header |
-| Scheduler jobs | three, created paused | none | triggered by hand |
-| E-mail | keyless Gmail DWD | off (`GMAIL_DWD_SERVICE_ACCOUNT=off`) | not configured |
-| Search engines | `SITE_INDEXING=off` until launch | always `off` | |
+| ענף | `main` | `develop` | כל ענף |
+| סביבת ריצה | backend של App Hosting, `europe-west4` | backend של App Hosting, שם הסביבה `preview` | `next dev` |
+| הגדרות | `apphosting.yaml` | `apphosting.yaml` + `apphosting.preview.yaml` | `.env.local` מתוך `.env.example` |
+| כתובת | https://tamara-design.biz | `https://tamara-preview--tamara-design.europe-west4.hosted.app` | http://localhost:3000 |
+| Firestore | `(default)` | `preview` | אמולטור, פרויקט `demo-tamara` |
+| Storage | `tamara-design.firebasestorage.app`, `tamara-design-media` | אותם דליים | אמולטור Storage |
+| דומיין האימות | `tamara-design.biz`, עם פרוקסי ל-`/__/auth` | כתובת ה-`hosted.app` שלה | אמולטור Auth |
+| ה-audience של OIDC | `https://tamara-design.biz` | כתובת התצוגה המקדימה | הכותרת `x-dev-task-secret` |
+| משימות מתוזמנות | שלוש, נוצרו במצב מושהה | אין | מופעלות ידנית |
+| דוא״ל | Gmail ללא מפתח, בהאצלה ברמת הדומיין (DWD) | כבוי (`GMAIL_DWD_SERVICE_ACCOUNT=off`) | לא מוגדר |
+| מנועי חיפוש | `SITE_INDEXING=off` עד ההשקה | תמיד `off` | |
 
-`DEMO_DATA=1` is a fourth mode: the public site on the sample catalogue with no database, inquiries in memory and
-the admin disabled.
+`DEMO_DATA=1` הוא מצב רביעי: האתר הציבורי על קטלוג הדוגמה, בלי מסד נתונים, עם פניות שנשמרות בזיכרון בלבד וממשק
+ניהול מושבת.
 
-## Delivery pipeline
+## צינור האספקה
+
+</div>
 
 ```mermaid
 flowchart LR
-  DEV(["Developer"]) --> PR["Pull request<br/>to develop or main"]
+  DEV(["מפתח"]) --> PR["בקשת משיכה<br/>Pull request<br/>develop / main"]
   subgraph CI["GitHub Actions · ci.yml"]
     direction TB
-    I["pnpm install<br/>--frozen-lockfile"] --> L["lint"] --> TC["typecheck"] --> U["unit tests<br/>Vitest"] --> R["rules tests<br/>emulators"] --> M["media tests<br/>Storage emulator"] --> B["next build"]
-    B -. "manual run, e2e: true" .-> E["Playwright + axe<br/>360 px and desktop"]
+    I["pnpm install<br/>--frozen-lockfile"] --> L["בדיקת סגנון<br/>lint"] --> TC["בדיקת טיפוסים<br/>typecheck"] --> U["בדיקות יחידה<br/>Vitest"] --> R["בדיקות כללי אבטחה<br/>באמולטורים"] --> M["בדיקות מדיה<br/>באמולטור<br/>Storage"] --> B["next build"]
+    B -. "הרצה ידנית<br/>e2e: true" .-> E["Playwright + axe<br/>רוחב 360 פיקסלים ומחשב שולחני"]
   end
   PR --> CI
-  CI -- "merge" --> DVL["develop"]
-  DVL -- "App Hosting rollout" --> PRV["Preview backend"]
-  PRV -- "check /api/health,<br/>home, shop, one inquiry" --> MAIN["merge develop into main"]
-  MAIN -- "App Hosting rollout" --> PRD["Production<br/>tamara-design.biz"]
-  RULES["firebase deploy --only<br/>firestore:rules,firestore:indexes,storage"] -. "separate, by hand" .-> FS[("Firestore and Storage rules")]
+  CI -- "מיזוג" --> DVL["develop"]
+  DVL -- "פריסה של<br/>App Hosting" --> PRV["שרת התצוגה המקדימה"]
+  PRV -- "בדיקת<br/>/api/health<br/>דף הבית, החנות ופנייה אחת" --> MAIN["מיזוג<br/>develop → main"]
+  MAIN -- "פריסה של<br/>App Hosting" --> PRD["ייצור<br/>tamara-design.biz"]
+  RULES["firebase deploy --only<br/>firestore:rules,firestore:indexes,storage"] -. "בנפרד, ידנית" .-> FS[("כללי האבטחה<br/>Firestore · Storage")]
   classDef person fill:#571e32,stroke:#391012,color:#fef7f6
   classDef step fill:#c88e90,stroke:#571e32,color:#391012
   classDef env fill:#ebd2d1,stroke:#9a4f48,color:#391012
@@ -119,42 +126,46 @@ flowchart LR
   style CI fill:#c88e9018,stroke:#b1716b
 ```
 
-App Hosting builds and rolls out by itself on every push to a live branch; CI never deploys. Rollback: pick an
-earlier rollout in the Firebase console, or revert the commit. An optional Cloud Build trigger
-([`infra/cloudbuild.checks.yaml`](../../infra/cloudbuild.checks.yaml)) runs the same checks plus Playwright on pull
-requests. Security rules and indexes are deployed separately; `infra/setup.sh` deploys them to both databases.
+<div dir="rtl">
 
-## Service accounts and what they can call
+App Hosting בונה ופורס בעצמו בכל דחיפה לענף פעיל; ה-CI אף פעם לא פורס. חזרה לאחור: בוחרים פריסה קודמת ב-Firebase
+console, או מבטלים (revert) את הקומיט. טריגר אופציונלי של Cloud Build, שמוגדר
+ב-[`infra/cloudbuild.checks.yaml`](../../infra/cloudbuild.checks.yaml), מריץ את אותן בדיקות ועוד Playwright על
+בקשות משיכה. כללי האבטחה והאינדקסים נפרסים בנפרד; `infra/setup.sh` פורס אותם לשני מסדי הנתונים.
+
+## חשבונות שירות ומה הם רשאים לקרוא
+
+</div>
 
 ```mermaid
 flowchart LR
-  subgraph ids["Identities"]
+  subgraph ids["זהויות"]
     direction TB
-    APP["tamara-app<br/>App Hosting runtime, both backends"]
-    TASKS["tamara-tasks<br/>no project roles"]
+    APP["tamara-app<br/>סביבת הריצה של<br/>App Hosting<br/>בשני השרתים"]
+    TASKS["tamara-tasks<br/>בלי תפקידים בפרויקט"]
   end
-  subgraph proj["Project roles of tamara-app"]
+  subgraph proj["תפקידי הפרויקט של<br/>tamara-app"]
     direction TB
     R1["datastore.user<br/>Firestore"]
-    R2["firebaseauth.admin<br/>claims, session cookies"]
+    R2["firebaseauth.admin<br/>הרשאות מותאמות ועוגיות סשן"]
     R3["cloudtasks.enqueuer"]
     R4["aiplatform.user<br/>Vertex AI"]
     R5["firebasecloudmessaging.admin<br/>Web Push"]
-    R6["logging, error reporting,<br/>monitoring writers"]
+    R6["הרשאות כתיבה<br/>ליומנים, לדיווח שגיאות ולניטור"]
   end
-  subgraph scoped["Scoped grants to tamara-app"]
+  subgraph scoped["הרשאות ממוקדות עבור<br/>tamara-app"]
     direction TB
-    S1["storage.objectAdmin<br/>on both buckets"]
-    S2["secretAccessor<br/>on each secret"]
-    S3["serviceAccountTokenCreator<br/>on itself: custom tokens, Gmail signJwt"]
-    S4["serviceAccountUser<br/>on tamara-tasks"]
+    S1["storage.objectAdmin<br/>על שני הדליים"]
+    S2["secretAccessor<br/>על כל סוד"]
+    S3["serviceAccountTokenCreator<br/>על עצמו<br/>טוקנים מותאמים וחתימה של Gmail<br/>signJwt"]
+    S4["serviceAccountUser<br/>על החשבון<br/>tamara-tasks"]
   end
-  SCH["Cloud Scheduler"] -- "OIDC token as" --> TASKS
-  CT["Cloud Tasks"] -- "OIDC token as" --> TASKS
-  TASKS -- "aud + email checked by<br/>/api/tasks/*" --> APP
+  SCH["Cloud Scheduler"] -- "טוקן<br/>OIDC<br/>בזהות" --> TASKS
+  CT["Cloud Tasks"] -- "טוקן<br/>OIDC<br/>בזהות" --> TASKS
+  TASKS -- "aud + email<br/>נבדקים על ידי<br/>/api/tasks/*" --> APP
   APP --> proj
   APP --> scoped
-  S3 --> GM["Gmail API via<br/>Workspace domain-wide delegation<br/>scope gmail.send"]
+  S3 --> GM["Gmail API<br/>באמצעות<br/>Workspace domain-wide delegation<br/>scope gmail.send"]
   classDef id fill:#571e32,stroke:#391012,color:#fef7f6
   classDef role fill:#ebd2d1,stroke:#9a4f48,color:#391012
   classDef svc fill:#c88e90,stroke:#571e32,color:#391012
@@ -166,45 +177,49 @@ flowchart LR
   style scoped fill:#c88e9018,stroke:#b1716b
 ```
 
-The Token Creator binding on itself serves two purposes: `/admin/session-token` signs Firebase custom tokens, and
-the Gmail sender signs its delegation JWT through the IAM Credentials API, so no service-account key exists. Preview
-and production share `tamara-app`; splitting it is an open item in [docs/deployment.md](../deployment.md).
+<div dir="rtl">
 
-## Secrets
+להרשאת Token Creator של החשבון על עצמו יש שתי מטרות: `/admin/session-token` חותם על טוקנים מותאמים של Firebase,
+ושולח ה-Gmail חותם על ה-JWT של ההאצלה דרך IAM Credentials API, כך שלא קיים אף מפתח של חשבון שירות. התצוגה
+המקדימה והייצור חולקים את `tamara-app`; הפרדה ביניהם היא משימה פתוחה ב-[docs/deployment.md](../deployment.md).
 
-| Secret (Secret Manager) | Variable | Used for |
+## סודות
+
+| סוד (Secret Manager) | משתנה | משמש ל |
 |---|---|---|
-| `admin-emails` | `ADMIN_EMAILS` | owner allowlist, e-mail recipients |
-| `support-emails` | `SUPPORT_EMAILS` | support allowlist |
-| `rate-limit-salt` | `RATE_LIMIT_SALT` | hashing client addresses; inquiries refused without it |
-| `firebase-web-api-key`, `firebase-web-app-id` | `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_APP_ID` | public browser config, inlined at build |
+| `admin-emails` | `ADMIN_EMAILS` | רשימת ההיתרים של הבעלים, נמעני הדוא״ל |
+| `support-emails` | `SUPPORT_EMAILS` | רשימת ההיתרים של התמיכה |
+| `rate-limit-salt` | `RATE_LIMIT_SALT` | גיבוב כתובות הלקוחות; בלעדיו פניות נדחות |
+| `firebase-web-api-key`, `firebase-web-app-id` | `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_APP_ID` | הגדרות ציבוריות לדפדפן, מוטמעות בזמן הבנייה |
 | `recaptcha-secret-key` | `RECAPTCHA_SECRET_KEY` | App Check / reCAPTCHA Enterprise |
-| `printful-api-key` | `PRINTFUL_API_KEY` | draft orders |
-| `printful-webhook-secret` | `PRINTFUL_WEBHOOK_SECRET` | webhook HMAC |
+| `printful-api-key` | `PRINTFUL_API_KEY` | טיוטות הזמנה |
+| `printful-webhook-secret` | `PRINTFUL_WEBHOOK_SECRET` | חתימת ה-HMAC של ה-webhook |
 
-Each secret is replicated in `europe-west4` only, readable by `tamara-app`, and each backend needs its own grant
-(`firebase apphosting:secrets:grantaccess <secret> --backend <id>`). Public values (site key, VAPID key, GA4 id)
-are plain variables in `apphosting.yaml`.
+כל סוד משוכפל רק ב-`europe-west4`, ניתן לקריאה על ידי `tamara-app`, וכל backend צריך הרשאה משלו
+(`firebase apphosting:secrets:grantaccess <secret> --backend <id>`). ערכים ציבוריים (מפתח האתר, מפתח VAPID ומזהה
+GA4 של האנליטיקה) הם משתנים רגילים ב-`apphosting.yaml`.
 
-## Trust boundaries
+## גבולות אמון
+
+</div>
 
 ```mermaid
 flowchart LR
-  subgraph net["Internet: untrusted"]
+  subgraph net["אינטרנט: לא מהימן"]
     direction TB
-    VIS(["Visitor browser"])
-    ADM(["Admin browser<br/>Firebase ID token, __session cookie"])
+    VIS(["דפדפן המבקר"])
+    ADM(["דפדפן הניהול<br/>Firebase ID token · __session cookie"])
     PFW(["Printful"])
   end
-  subgraph edge["Next.js on App Hosting"]
+  subgraph edge["Next.js · App Hosting"]
     direction TB
-    G1{{"Public routes<br/>Origin, App Check, Zod,<br/>rate limit, path allowlist"}}
-    G2{{"Admin routes<br/>Origin + verified session<br/>+ role + allowlist"}}
-    G3{{"Task routes<br/>Google OIDC for tamara-tasks"}}
-    G4{{"Webhook<br/>HMAC signature"}}
-    SRV["Server code<br/>Admin SDK as tamara-app"]
+    G1{{"נתיבים ציבוריים<br/>Origin · App Check · Zod<br/>הגבלת קצב, רשימת נתיבים מותרים"}}
+    G2{{"נתיבי ניהול<br/>Origin<br/>סשן מאומת, תפקיד ורשימת היתרים"}}
+    G3{{"נתיבי משימות<br/>Google OIDC · tamara-tasks"}}
+    G4{{"Webhook<br/>חתימת<br/>HMAC"}}
+    SRV["קוד השרת<br/>Admin SDK · tamara-app"]
   end
-  subgraph gcp["Google Cloud: trusted"]
+  subgraph gcp["Google Cloud<br/>מהימן"]
     direction TB
     RULES{{"firestore.rules / storage.rules<br/>role claim + staff/uid"}}
     FS[("Firestore")]
@@ -218,7 +233,7 @@ flowchart LR
   ADM -- "client SDK" --> RULES
   RULES --> FS
   RULES --> ST
-  SRV -- "IAM, bypasses rules" --> FS
+  SRV -- "IAM<br/>עוקף את הכללים" --> FS
   SRV --> ST
   classDef person fill:#571e32,stroke:#391012,color:#fef7f6
   classDef guard fill:#9a4f48,stroke:#391012,color:#fef7f6
@@ -233,29 +248,32 @@ flowchart LR
   style gcp fill:#ebd2d118,stroke:#571e32
 ```
 
-- **Visitors never reach the database.** Public pages and `/api/inquiries` use the Admin SDK on the server; the rules
-  deny every client request that is not from staff.
-- **Staff need two keys.** The rules require the `role` custom claim and a `staff/{uid}` document; route handlers
-  re-check the allowlist on every request. Removing an address revokes access at the next owner sign-in, even while an
-  old token is still valid. Storage rules check the claim only (no customer data lives there).
-- **Orders cannot be overwritten.** `token` and `createdAt` are immutable in the rules, so a second conversion from
-  another phone is refused.
-- **CSRF:** every state-changing browser route compares `Origin` with the site URL (plus `AUTH_EXTRA_ORIGINS`).
-- **Headers:** HSTS with preload, `X-Frame-Options: DENY` (`SAMEORIGIN` on the auth helper paths), `nosniff`, strict
-  referrer, Permissions-Policy, and a Content-Security-Policy in report-only mode until production has been browsed
-  clean.
-- **No personal data in logs.** Handlers log error kinds only; a test asserts it for the Gmail sender.
-- **Media stays private.** The organisation's domain-restricted sharing policy can block public buckets, so variants
-  are served through the `/api/media` proxy with a strict path pattern.
+<div dir="rtl">
 
-## Monitoring and cost guards
+- **מבקרים אף פעם לא מגיעים למסד הנתונים.** הדפים הציבוריים ו-`/api/inquiries` משתמשים ב-Admin SDK בשרת; הכללים
+  דוחים כל בקשת לקוח שאינה של איש צוות.
+- **אנשי צוות צריכים שני מפתחות.** הכללים דורשים את ה-custom claim בשם `role` וגם מסמך `staff/{uid}`; מטפלי הנתיבים
+  בודקים מחדש את רשימת ההיתרים בכל בקשה. הסרת כתובת מבטלת את הגישה בכניסה הבאה של הבעלים, גם כשטוקן ישן עדיין בתוקף.
+  כללי Storage בודקים רק את ה-claim (אין שם נתוני לקוחות).
+- **אי אפשר לדרוס הזמנות.** `token` ו-`createdAt` אינם ניתנים לשינוי לפי הכללים, ולכן המרה שנייה מטלפון אחר נדחית.
+- **CSRF:** כל נתיב דפדפן שמשנה מצב משווה את `Origin` לכתובת האתר (וגם מול `AUTH_EXTRA_ORIGINS`).
+- **כותרות:** HSTS עם preload, `X-Frame-Options: DENY` (ו-`SAMEORIGIN` בנתיבים של ה-auth helper בלבד), `nosniff`,
+  מדיניות referrer מחמירה, Permissions-Policy, ו-Content-Security-Policy במצב דיווח בלבד עד שהאתר בייצור ייבדק
+  ויימצא נקי.
+- **אין מידע אישי בלוגים.** המטפלים רושמים רק את סוג השגיאה; בדיקה מוודאת זאת עבור שולח ה-Gmail.
+- **המדיה נשארת פרטית.** מדיניות השיתוף של הארגון, שמוגבלת לדומיין, עלולה לחסום דליים ציבוריים, ולכן גרסאות
+  התמונה מוגשות דרך הפרוקסי `/api/media` עם תבנית נתיב מחמירה.
 
-| Resource | Setting |
+## ניטור ובקרת עלויות
+
+| משאב | הגדרה |
 |---|---|
-| Uptime check `tamara-health` | `GET https://tamara-design.biz/api/health` every 5 minutes |
-| Alert policy "tamara site down" | uptime check failing for 10 minutes, e-mail to `admin@tamara-design.biz` |
-| Budget `tamara-design-monthly` | 20 in the billing currency, alerts at 50, 90 and 100 percent |
-| Cloud Tasks queue | 5 dispatches per second, 5 concurrent, 5 attempts, backoff 10 s to 600 s |
-| Rate limits | 30 inquiries per 10 minutes per hashed client, 60 per minute per instance |
-| Vertex AI | daily request quota lowered by hand (setup checklist item 7) |
-| Firestore TTL | `rateLimits.expiresAt` |
+| בדיקת הזמינות `tamara-health` | `GET https://tamara-design.biz/api/health` כל 5 דקות |
+| מדיניות ההתראה "tamara site down" | בדיקת הזמינות נכשלת במשך 10 דקות, דוא״ל אל `admin@tamara-design.biz` |
+| התקציב `tamara-design-monthly` | 20 במטבע החיוב, התראות ב-50, 90 ו-100 אחוז |
+| תור Cloud Tasks | 5 שיגורים בשנייה, 5 במקביל, 5 ניסיונות, השהיה בין 10 ל-600 שניות |
+| הגבלות קצב | 30 פניות בכל 10 דקות לכל לקוח (לפי גיבוב), 60 בדקה לכל מופע |
+| Vertex AI | מכסת הבקשות היומית הונמכה ידנית (סעיף 7 ברשימת התיוג של ההתקנה) |
+| TTL ב-Firestore | `rateLimits.expiresAt` |
+
+</div>
