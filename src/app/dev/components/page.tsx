@@ -288,7 +288,7 @@ export default function ComponentsShowcase() {
             <p>
               <code>Statement</code> (משפט קצר עם נקודה, <bdi>800</bdi>; <code>small</code> לראשי עמודים), <code>Title</code> (<bdi>700</bdi>; <code>working</code> למסכי עבודה,{" "}
               <bdi>800</bdi>), <code>Subtitle</code> (<bdi>600</bdi>), <code>Lead</code> (שורת פתיחה; <code>serif</code> להצעה בשורה אחת). ברירת מחדל <code>h2</code>, ו־
-              <code>as</code> לפי מבנה הכותרות. <code>Numeral</code>: שתי ספרות בצבע הפעולה עם קו מתאר מוזז, מוסתר מקוראי מסך, רק ברצף אמיתי; חוזרים על המספר בטקסט
+              <code>as</code> לפי מבנה הכותרות. <code>Numeral</code>: המספר כמו שהוא, בלי אפס מוביל, בצבע הפעולה עם קו מתאר מוזז, מוסתר מקוראי מסך, רק ברצף אמיתי; חוזרים על המספר בטקסט
               מוסתר בכותרת. <code>DrawnLine</code>: הקו היחיד שמצייר את עצמו, מתחת למשפט אחד בעמוד.
             </p>
           }

@@ -52,7 +52,6 @@ export function Hero({ content }: { content: Pick<HomeContent, "heroTitle" | "he
                 width={480}
                 height={751}
                 alt={ALT}
-                fetchPriority="high"
                 decoding="async"
                 className="home-hero-img block h-auto"
               />

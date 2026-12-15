@@ -208,7 +208,8 @@ export function MeetTamara({ recent, content }: { recent: Product[]; content: Pi
         </div>
 
         {/* The worktable on the other side, from 60rem only: in one column it would stand right above the hero's
-            own illustration and push the headline far down. An illustration, so it says so. */}
+            own illustration and push the headline far down. It stays lazy so that phones, where it is hidden,
+            never download it. An illustration, so it says so. */}
         <figure className="m-0 hidden self-start main:col-span-6 main:col-start-7 main:mt-6 main:block">
           {/* eslint-disable-next-line @next/next/no-img-element -- ink on transparency must not be re-encoded */}
           <img
