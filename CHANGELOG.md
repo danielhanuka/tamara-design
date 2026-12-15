@@ -29,6 +29,23 @@ numbers do not follow the order of the work:
   lawyer-approval switch in Settings removes the draft banner.
 - `docs/handover.md`: everything left before handing the site over.
 
+### Changed
+- Home page: "היי, אני תמרה" is the first band, before the hero, at Tamara's request. The rest keeps its order:
+  hero, trust strip, how it works, catalogue, gifts by occasion, closing band, questions.
+- Smaller type scale (`--fs-statement`, `--fs-statement-small`, `--fs-title`, `--fs-working-title`,
+  `--fs-subtitle`, `--fs-numeral`); the home hero title is sized so the statement reads in two lines.
+  The hero title stays the largest heading on the home page at every width.
+- Home greeting band: the worktable illustration shows from 60rem only, so on phones it no longer stands right
+  above the hero's own illustration; the closing line under the greeting is set at subtitle size.
+- Sequence numerals show the number with no leading zero ("1", not "01").
+- The action band (`.band-action`) sits on a new token, `--ink-action-deep` (`#9a5a5d`), with paper text
+  (4.97:1) and a paper focus ring. `--ink-action` stays for the primary button fill and numerals.
+- Trust strip and gifts by occasion: the rule is under each label instead of above it. The drawn line under
+  "איך זה עובד" is exactly as wide as the title.
+- The default story on `/about` no longer mentions Tamara's son, at her request (14 December). In its place is
+  an example sentence in the direction she gave ("הבנתי פשוט שאני צריכה לעבוד מהבית"); her final wording is
+  pending.
+
 ### Fixed
 - Web Push sent a relative `fcmOptions.link`, which FCM rejects; it now sends an absolute HTTPS link.
 - 1.0.0 listed Web Push and Gmail as wired, but the admin never registered a push token and no Gmail

@@ -44,7 +44,8 @@ Colours come from source 2; roles and contrast requirements from source 1. All r
 | Paper, second | `--paper-blush` | `#EBD2D1` powder pink | A second light ground, for personal sections | ink on it 11.7 |
 | Dark ink | `--ink` | `#391012` dark wine | All text, outlines, the dark band, the footer | 15.8 on paper (12 required) |
 | Ground ink | `--ink-ground` | `#571E32` deep burgundy | Whole bands; second colour in prints | paper on it 12.1 |
-| Action ink | `--ink-action` | `#C88E90` dusty rose | Primary button fill, numerals, one band per page. **Never text on paper** | ink on it 6.2 |
+| Action ink | `--ink-action` | `#C88E90` dusty rose | Primary button fill, numerals. **Never text on paper** | ink on it 6.2 |
+| Action ink, deep | `--ink-action-deep` | `#9A5A5D` deepened rose | The ground of the one action band per page, under paper text | paper on it 4.97 |
 | Seal ink | `--ink-seal` | `#9A4F48` deepened terracotta | One seal per screen; error text and borders | 5.5 on paper |
 | Accent | `--ink-accent` | `#B1716B` muted terracotta | Decorative marks only | 3.7 on paper: never text |
 
@@ -54,8 +55,9 @@ paper; on blush use secondary), field border `#9F8889` (3.1), secondary on dark 
 burgundy `#E0D0D3` (8.6), error on dark grounds `#DBBCB9`, error on blush `#7C3A34`.
 
 **Who owns which ink.** Burgundy: what is offered (the catalogue, Judaica). Dark wine: the footer, the demo
-banner, and the band where real photographs will be shown. Dusty rose: the closing band with the primary action,
-at most one per page. Blush paper: Tamara's own voice (her story, her note). Nothing else may use these grounds.
+banner, and the band where real photographs will be shown. Deepened rose: the closing band with the primary
+action, at most one per page (dusty rose is too light a ground for paper text, and stays for the button fill and
+numerals). Blush paper: Tamara's own voice (her story, her note). Nothing else may use these grounds.
 
 There is no green on the site. The WhatsApp action is the primary button in the print style, with the WhatsApp
 glyph and its full text; recognition rests on the glyph and the word.
@@ -70,7 +72,7 @@ Band classes set role variables; components read roles and therefore work on any
 | `.band-blush` | powder pink | ink | rose block, ink outline | ink |
 | `.band-dark` | dark wine | paper | rose block, paper outline | rose |
 | `.band-burgundy` | burgundy | paper | rose block, paper outline | paper |
-| `.band-action` | dusty rose | ink only | ink fill, paper text | ink |
+| `.band-action` | deepened rose (`--ink-action-deep`) | paper only (4.97; the softer tones fall under 4.5) | ink fill, paper text | paper |
 
 Tailwind utilities:
 
@@ -90,7 +92,22 @@ Display: Frank Ruhl Libre (800 statements, 700 display, 600 headings). Text: IBM
 at regular weight, never slanted (Hebrew has no true italic).
 
 Sizes are tokens (`text-statement`, `text-statement-small`, `text-title`, `text-working-title`, `text-subtitle`,
-`text-lead`, `text-body`, `text-small`, `text-micro`). Hebrew rules: no letter-spacing anywhere; body 1.125rem
+`text-lead`, `text-body`, `text-small`, `text-micro`), defined in `src/styles/tokens.css`:
+
+| Token | Value |
+|---|---|
+| `--fs-statement` | `clamp(2.5rem, 1.4rem + 4.4vw, 6rem)` |
+| `--fs-statement-small` | `clamp(1.4rem, 0.9rem + 2.9vw, 3.5rem)` |
+| `--fs-title` | `clamp(1.375rem, 1rem + 1.7vw, 2.75rem)` |
+| `--fs-working-title` | `clamp(1.4rem, 0.9rem + 2.7vw, 3.25rem)` |
+| `--fs-subtitle` | `clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem)` |
+| `--fs-lead` | `clamp(1.1875rem, 1.1rem + 0.45vw, 1.5rem)` |
+| `--fs-body` / `--fs-small` / `--fs-micro` | 1.125rem / 0.9375rem / 0.8125rem |
+| `--fs-numeral` / `--fs-numeral-index` | `clamp(2.75rem, 1.8rem + 3.6vw, 4.5rem)` / `clamp(2.5rem, 2rem + 2.4vw, 4.25rem)` |
+| home hero title (`src/components/site/site.css`) | `min(4rem, 4.4vw, 10vh)`; up to 44rem wide `min(7.6vw, 8vh)`; tall screens `min(7.6vw, 8.5svh, 4rem)` |
+
+The home hero title is sized so that each line Tamara typed stays on one line: the statement reads in two lines.
+Sequence numerals show the number as it is, with no leading zero ("1", "10"). Hebrew rules: no letter-spacing anywhere; body 1.125rem
 at line-height 1.7; display line-heights about 0.1 looser than the source (statement about 1.02, title about
 1.14). Statements are short sentences ending with a full stop. Sentence case. No small labels above headings and
 no eyebrows: where the current pages have a small line above a heading, keep the words but set them as the

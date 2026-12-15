@@ -12,8 +12,9 @@
   --paper-blush: #ebd2d1; /* powder pink: the second paper */
   --ink: #391012; /* dark wine: text, outlines, the dark band */
   --ink-ground: #571e32; /* deep burgundy: whole bands, second colour in prints */
-  --ink-action: #c88e90; /* dusty rose: primary button fill, numerals, one band per page. Never text on paper */
+  --ink-action: #c88e90; /* dusty rose: primary button fill, numerals. Never text on paper */
   --ink-action-hover: #d2a1a2;
+  --ink-action-deep: #9a5a5d; /* deepened rose: the ground of the one action band, under paper text (4.97:1) */
   --ink-seal: #9a4f48; /* deepened terracotta: one seal per screen, error text and borders */
   --ink-accent: #b1716b; /* muted terracotta: decorative marks only, never text */
 
@@ -26,6 +27,8 @@
   --tone-error-on-dark: #dbbcb9;
   --tone-error-on-blush: #7c3a34;
 
+  /* The two families. To change the site's typeface, change these two lines and the @fontsource imports in
+     src/app/globals.css; every size and weight below follows. */
   --font-display: "Frank Ruhl Libre Variable", "Frank Ruhl Libre", serif;
   --font-body: "IBM Plex Sans Hebrew", system-ui, sans-serif;
 
@@ -59,17 +62,17 @@
   --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
 
   /* Type sizes (docs/02 section 2.5; display line-heights loosened for Hebrew). */
-  --fs-statement: clamp(3.1rem, 1.5rem + 8.6vw, 13.5rem);
-  --fs-statement-small: clamp(2.5rem, 1.2rem + 5.6vw, 8.5rem);
-  --fs-title: clamp(2.1rem, 1.2rem + 3.2vw, 4.25rem);
-  --fs-working-title: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
-  --fs-subtitle: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --fs-statement: clamp(2.5rem, 1.4rem + 4.4vw, 6rem);
+  --fs-statement-small: clamp(1.4rem, 0.9rem + 2.9vw, 3.5rem);
+  --fs-title: clamp(1.375rem, 1rem + 1.7vw, 2.75rem);
+  --fs-working-title: clamp(1.4rem, 0.9rem + 2.7vw, 3.25rem);
+  --fs-subtitle: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
   --fs-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.5rem);
   --fs-body: 1.125rem;
   --fs-small: 0.9375rem;
   --fs-micro: 0.8125rem;
   /* Cut numerals (docs/design/00 sections 6.6 and 6.8): a sequence numeral, and the smaller one in an index. */
-  --fs-numeral: clamp(3.25rem, 2rem + 6vw, 6.5rem);
+  --fs-numeral: clamp(2.75rem, 1.8rem + 3.6vw, 4.5rem);
   --fs-numeral-index: clamp(2.5rem, 2rem + 2.4vw, 4.25rem);
 }
 

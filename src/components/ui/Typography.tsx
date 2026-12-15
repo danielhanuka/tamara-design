@@ -81,7 +81,7 @@ export function Lead({ children, as: Tag = "p", serif, id, className }: LeadProp
 }
 
 export type NumeralProps = {
-  /** The number; shown with two digits ("01"). */
+  /** The number, shown as it is, with no leading zero ("1"). */
   value: number;
   /** "sequence" for a real sequence (default), "index" for the smaller numerals of an index list. */
   size?: "sequence" | "index";
@@ -89,11 +89,11 @@ export type NumeralProps = {
 };
 
 /**
- * A cut numeral: two digits in the ground's action ink at 800, with a second copy as a 1.25px outline in the
+ * A cut numeral: the number in the ground's action ink at 800, with a second copy as a 1.25px outline in the
  * ground's text colour, offset by the register. Never wraps. Hidden from assistive technology: repeat the number
  * as visually hidden text in the item's heading. Only for a real sequence.
  */
 export function Numeral({ value, size = "sequence", className }: NumeralProps) {
-  const n = String(value).padStart(2, "0");
+  const n = String(value);
   return <span aria-hidden="true" data-n={n} className={cx("ui-numeral", size === "index" ? "text-numeral-index" : "text-numeral", className)} />;
 }
