@@ -12,7 +12,7 @@
   --paper-blush: #ebd2d1; /* powder pink: the second paper */
   --ink: #391012; /* dark wine: text, outlines, the dark band */
   --ink-ground: #571e32; /* deep burgundy: whole bands, second colour in prints */
-  --ink-action: #c88e90; /* dusty rose: primary button fill, numerals, one band per page. Never text on paper */
+  --ink-action: #c88e90; /* dusty rose: primary button fill, numerals. Never text on paper */
   --ink-action-hover: #d2a1a2;
   --ink-action-deep: #9a5a5d; /* deepened rose: the ground of the one action band, under paper text (4.97:1) */
   --ink-seal: #9a4f48; /* deepened terracotta: one seal per screen, error text and borders */

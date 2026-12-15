@@ -55,8 +55,9 @@ paper; on blush use secondary), field border `#9F8889` (3.1), secondary on dark 
 burgundy `#E0D0D3` (8.6), error on dark grounds `#DBBCB9`, error on blush `#7C3A34`.
 
 **Who owns which ink.** Burgundy: what is offered (the catalogue, Judaica). Dark wine: the footer, the demo
-banner, and the band where real photographs will be shown. Deepened rose: the closing band with the primary action,
-at most one per page (dusty rose is too light a ground for paper text, and stays for the button fill and numerals). Blush paper: Tamara's own voice (her story, her note). Nothing else may use these grounds.
+banner, and the band where real photographs will be shown. Deepened rose: the closing band with the primary
+action, at most one per page (dusty rose is too light a ground for paper text, and stays for the button fill and
+numerals). Blush paper: Tamara's own voice (her story, her note). Nothing else may use these grounds.
 
 There is no green on the site. The WhatsApp action is the primary button in the print style, with the WhatsApp
 glyph and its full text; recognition rests on the glyph and the word.

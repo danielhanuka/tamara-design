@@ -75,7 +75,7 @@ const grounds: Array<{ ground: Ground; name: string; owner: string; edgeTop?: "s
   { ground: "dark", name: "יין כהה", owner: "צילומים אמיתיים, הכותרת התחתונה ובאנר ההדגמה. טקסט בצבע נייר, טבעת מיקוד ורודה, פינות הלוח בוורוד." },
   { ground: "blush", name: "ורוד פודרה", owner: "הקול של תמרה: הסיפור שלה והפתק שלה. כמו נייר, עם גוון שגיאה כהה יותר." },
   { ground: "burgundy", name: "בורדו", owner: "מה שמוצע: הקטלוג, היודאיקה ורשימת התוכן. טבעת מיקוד בצבע נייר.", edgeBottom: "straight" },
-  { ground: "action", name: "ורוד מאובק", owner: "רצועת הסיום עם הפעולה הראשית, פעם אחת בעמוד לכל היותר. הכפתור הראשי כהה עם טקסט בצבע נייר. כאן הקצה העליון ישר, כי הוא נוגע ברצועת הבורדו.", edgeTop: "straight" },
+  { ground: "action", name: "ורוד עמוק", owner: "רצועת הסיום עם הפעולה הראשית, פעם אחת בעמוד לכל היותר. הכפתור הראשי כהה עם טקסט בצבע נייר. כאן הקצה העליון ישר, כי הוא נוגע ברצועת הבורדו.", edgeTop: "straight" },
 ];
 
 /** Every component that must work on every ground, on one ground. */

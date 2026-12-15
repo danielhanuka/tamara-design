@@ -15,7 +15,7 @@ import { bidi, Paragraphs } from "@/features/content/PlainText";
 import { studioChatHref } from "../links";
 
 /*
- * The home page, band by band, in buying order (docs/design/00 sections 5 and 10.2). Each band is composed on its
+ * The home page, band by band: Tamara's greeting first, then buying order (docs/design/00 sections 5 and 10.2). Each band is composed on its
  * own: unequal splits on a 12-column grid from 60rem, a second column that starts lower, light and dark grounds in
  * turn. Every sentence is the site's existing copy; the story blocks Tamara may want to change come from the admin.
  */
@@ -259,7 +259,7 @@ export function GiftOccasions() {
   );
 }
 
-/** Band 7, the closing band: the one action-colour band, with the page's primary action (dark fill here). */
+/** Band 7, the closing band: the one band on the deepened rose, with the page's primary action (dark fill here). */
 export function ClosingBand() {
   return (
     <Band ground="action" aria-labelledby="closing">
