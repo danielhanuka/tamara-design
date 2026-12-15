@@ -131,7 +131,7 @@
   --g-field: var(--paper);
   --g-raised: var(--paper-raised);
   --g-action-fill: var(--ink);
-  --g-action-hover: var(--ink-ground);
+  --g-action-hover: color-mix(in srgb, var(--ink) 80%, black); /* darker, not lighter: stays over 3:1 on the deep rose */
   --g-action-text: var(--paper);
   --g-action-outline: var(--ink);
   --g-error: var(--paper);
@@ -155,6 +155,8 @@
     font-family: var(--font-body);
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
+    /* The header is sticky: a link focused or jumped to must not land under it. */
+    scroll-padding-top: var(--header-h);
   }
 
   body {

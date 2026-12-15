@@ -94,8 +94,10 @@
   .ui-band[data-texture][data-ground="burgundy"]::before {
     opacity: 0.24;
   }
+  /* On the deep rose the marks are printed dark: light marks under paper text drop it below 3:1. */
   .ui-band[data-texture][data-ground="action"]::before {
-    opacity: 0.5;
+    filter: brightness(0);
+    opacity: 0.25;
   }
   .ui-band[data-texture][data-ground="dark"]::after,
   .ui-band[data-texture][data-ground="burgundy"]::after,

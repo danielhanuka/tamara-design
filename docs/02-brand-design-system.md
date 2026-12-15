@@ -97,9 +97,9 @@ Sizes are tokens (`text-statement`, `text-statement-small`, `text-title`, `text-
 | Token | Value |
 |---|---|
 | `--fs-statement` | `clamp(2.5rem, 1.4rem + 4.4vw, 6rem)` |
-| `--fs-statement-small` | `clamp(1.625rem, 1.05rem + 2.6vw, 3.5rem)` |
-| `--fs-title` | `clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem)` |
-| `--fs-working-title` | `clamp(1.625rem, 1.05rem + 2.4vw, 3.25rem)` |
+| `--fs-statement-small` | `clamp(1.4rem, 0.9rem + 2.9vw, 3.5rem)` |
+| `--fs-title` | `clamp(1.375rem, 1rem + 1.7vw, 2.75rem)` |
+| `--fs-working-title` | `clamp(1.4rem, 0.9rem + 2.7vw, 3.25rem)` |
 | `--fs-subtitle` | `clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem)` |
 | `--fs-lead` | `clamp(1.1875rem, 1.1rem + 0.45vw, 1.5rem)` |
 | `--fs-body` / `--fs-small` / `--fs-micro` | 1.125rem / 0.9375rem / 0.8125rem |
