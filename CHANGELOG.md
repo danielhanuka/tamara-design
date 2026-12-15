@@ -42,8 +42,9 @@ numbers do not follow the order of the work:
   (4.97:1) and a paper focus ring. `--ink-action` stays for the primary button fill and numerals.
 - Trust strip and gifts by occasion: the rule is under each label instead of above it. The drawn line under
   "איך זה עובד" is exactly as wide as the title.
-- The default story on `/about` no longer mentions Tamara's son, at her request (14 December). Her final
-  wording is pending.
+- The default story on `/about` no longer mentions Tamara's son, at her request (14 December). In its place is
+  an example sentence in the direction she gave ("הבנתי פשוט שאני צריכה לעבוד מהבית"); her final wording is
+  pending.
 
 ### Fixed
 - Web Push sent a relative `fcmOptions.link`, which FCM rejects; it now sends an absolute HTTPS link.

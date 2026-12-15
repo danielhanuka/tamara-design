@@ -317,7 +317,7 @@ test.describe("about and shell", () => {
   test("the story appears verbatim, on the about page only", async ({ page }) => {
     await page.goto("/about");
     await expect(page.getByTestId("story")).toHaveText(
-      "היי, אני תמרה, נעים מאוד. את האהבה לעיצוב גיליתי כבר בתיכון. מצאתי הזדמנות להגשים את עצמי ולעשות משהו שאני אוהבת כבר שנים. כך נולד העסק שלי.",
+      "היי, אני תמרה, נעים מאוד. את האהבה לעיצוב גיליתי כבר בתיכון. הבנתי פשוט שאני צריכה לעבוד מהבית, ומצאתי הזדמנות להגשים את עצמי ולעשות משהו שאני אוהבת כבר שנים. כך נולד העסק שלי.",
     );
     await noHorizontalScroll(page);
     await expectNoAxeViolations(page);
