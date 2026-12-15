@@ -51,7 +51,7 @@
   }
   .home-hero-img {
     width: auto;
-    height: min(76svh, 46rem);
+    height: min(62svh, 38rem);
     max-width: 100%;
     object-fit: contain;
     object-position: right bottom;

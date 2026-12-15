@@ -181,7 +181,7 @@ export function MeetTamara({ recent, content }: { recent: Product[]; content: Pi
         <div className="flex flex-col items-start gap-5 main:col-span-5">
           <Title id="hi">{bidi(content.meetTitle)}</Title>
           <Paragraphs text={content.meetText} className="max-w-[30em] text-lead leading-[1.6] text-fg" />
-          {content.meetClosing ? <p className="max-w-[14em] font-display text-title leading-[1.15] font-normal text-balance text-fg">{bidi(content.meetClosing)}</p> : null}
+          {content.meetClosing ? <p className="max-w-[18em] font-display text-subtitle leading-[1.25] font-normal text-balance text-fg">{bidi(content.meetClosing)}</p> : null}
           <div className="mt-3">
             <Button href="/about" variant="secondary">
               לסיפור שלי
@@ -207,8 +207,9 @@ export function MeetTamara({ recent, content }: { recent: Product[]; content: Pi
           ) : null}
         </div>
 
-        {/* The worktable on the other side. An illustration, so it says so. */}
-        <figure className="m-0 self-start main:col-span-6 main:col-start-7 main:mt-6">
+        {/* The worktable on the other side, from 60rem only: in one column it would stand right above the hero's
+            own illustration and push the headline far down. An illustration, so it says so. */}
+        <figure className="m-0 hidden self-start main:col-span-6 main:col-start-7 main:mt-6 main:block">
           {/* eslint-disable-next-line @next/next/no-img-element -- ink on transparency must not be re-encoded */}
           <img
             src="/print/illustrations/worktable-720.webp"

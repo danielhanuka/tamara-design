@@ -24,7 +24,7 @@ export function Hero({ content }: { content: Pick<HomeContent, "heroTitle" | "he
   return (
     <section aria-labelledby="hero-title" className="home-hero">
       <Band ground="paper" padded={false} className="z-[1] overflow-x-clip pt-[clamp(2rem,6svh,4rem)]">
-        <div className="home-hero-grid mx-auto grid max-w-[var(--container)] gap-x-[var(--gutter)] main:min-h-[min(calc(100svh-var(--header-h)-10rem),44rem)] main:grid-cols-12">
+        <div className="home-hero-grid mx-auto grid max-w-[var(--container)] gap-x-[var(--gutter)] main:grid-cols-12">
           <div className="home-hero-text flex flex-col items-start justify-center gap-6 pb-[clamp(2.5rem,7svh,5rem)] main:col-span-7 main:col-start-6 main:row-start-1">
             <h1 id="hero-title" className="home-hero-title font-display leading-[1.12] font-extrabold text-balance text-fg">
               {title.map((line, i) => (

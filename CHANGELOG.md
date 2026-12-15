@@ -34,6 +34,9 @@ numbers do not follow the order of the work:
   hero, trust strip, how it works, catalogue, gifts by occasion, closing band, questions.
 - Smaller type scale (`--fs-statement`, `--fs-statement-small`, `--fs-title`, `--fs-working-title`,
   `--fs-subtitle`, `--fs-numeral`); the home hero title is sized so the statement reads in two lines.
+  The hero title stays the largest heading on the home page at every width.
+- Home greeting band: the worktable illustration shows from 60rem only, so on phones it no longer stands right
+  above the hero's own illustration; the closing line under the greeting is set at subtitle size.
 - Sequence numerals show the number with no leading zero ("1", not "01").
 - The action band (`.band-action`) sits on a new token, `--ink-action-deep` (`#9a5a5d`), with paper text
   (4.97:1) and a paper focus ring. `--ink-action` stays for the primary button fill and numerals.
