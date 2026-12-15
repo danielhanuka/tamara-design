@@ -15,8 +15,9 @@ export const metadata: Metadata = pageMetadata({ title: { absolute: site.name },
 export const revalidate = 60;
 
 /**
- * Home (docs/01 section 1.6), composed band by band in buying order (docs/design/00 section 10.2): what it is and
- * the action; what you get; how it works; what is offered; who is behind it; gifts; the closing band; questions.
+ * Home (docs/01 section 1.6), composed band by band (docs/design/00 section 10.2): who is behind it first, at
+ * Tamara's request; then what it is and the action; what you get; how it works; what is offered; gifts; the
+ * closing band; questions.
  * Not yet here: "try a colour" (simulator phase) and reviews (shown only once real ones exist).
  */
 export default async function HomePage() {
@@ -32,11 +33,11 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={localBusinessJsonLd({ sameAs: [instagram, tiktok, whatsappChannel].filter((u): u is string => Boolean(u)) })} />
+      <MeetTamara recent={recent} content={home} />
       <Hero content={home} />
       <TrustStrip />
       <HowItWorks />
       <CatalogueBand homeDecor={homeDecor} judaica={judaica} judaicaBlurb={categories.find((c) => c.id === "judaica")?.blurb} />
-      <MeetTamara recent={recent} content={home} />
       <GiftOccasions />
       <ClosingBand />
       <Questions items={faq.items} />

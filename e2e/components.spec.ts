@@ -182,7 +182,7 @@ test("focus ring: 3px, offset 3px, in the ground's focus colour on every ground"
     blush: "rgb(57, 16, 18)",
     dark: "rgb(200, 142, 144)",
     burgundy: "rgb(254, 247, 246)",
-    action: "rgb(57, 16, 18)",
+    action: "rgb(254, 247, 246)",
   };
   for (const g of grounds) {
     const band = page.getByTestId(`ground-${g}`);
@@ -212,13 +212,13 @@ test("primary button: block 3px off register at rest, in register on hover; noth
   }
 });
 
-test("numerals keep two digits on one line on every ground", async ({ page }) => {
+test("numerals show the number with no leading zero, on one line, on every ground", async ({ page }) => {
   const numerals = page.locator(".ui-numeral");
   expect(await numerals.count()).toBeGreaterThan(10);
   const bad = await numerals.evaluateAll((els) =>
     els
       .map((el) => ({ n: el.getAttribute("data-n"), h: el.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(el).fontSize), color: getComputedStyle(el, "::before").color, bg: getComputedStyle(el.closest(".ui-band") ?? document.body).backgroundColor }))
-      .filter((x) => x.n?.length !== 2 || x.h > x.fs * 1.2 || x.color === x.bg),
+      .filter((x) => !/^[1-9]\d*$/.test(x.n ?? "") || x.h > x.fs * 1.2 || x.color === x.bg),
   );
   expect(bad).toEqual([]);
 });

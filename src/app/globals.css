@@ -122,20 +122,20 @@
   --g-focus: var(--paper);
 }
 .band-action {
-  --g-bg: var(--ink-action);
-  --g-text: var(--ink);
-  --g-text-2: var(--ink); /* dark only on the action ground */
-  --g-quiet: var(--ink);
-  --g-line: color-mix(in srgb, var(--ink) 30%, transparent);
-  --g-line-strong: color-mix(in srgb, var(--ink) 60%, transparent);
-  --g-field: var(--ink);
+  --g-bg: var(--ink-action-deep);
+  --g-text: var(--paper);
+  --g-text-2: var(--paper); /* paper only on the deep rose: the softer tones fall under 4.5:1 */
+  --g-quiet: var(--paper);
+  --g-line: color-mix(in srgb, var(--paper) 35%, transparent);
+  --g-line-strong: color-mix(in srgb, var(--paper) 65%, transparent);
+  --g-field: var(--paper);
   --g-raised: var(--paper-raised);
   --g-action-fill: var(--ink);
   --g-action-hover: var(--ink-ground);
   --g-action-text: var(--paper);
   --g-action-outline: var(--ink);
-  --g-error: var(--ink);
-  --g-focus: var(--ink);
+  --g-error: var(--paper);
+  --g-focus: var(--paper);
 }
 .band-paper,
 .band-blush,

@@ -25,7 +25,7 @@ const grid = "grid gap-x-[var(--gutter)] gap-y-10 main:grid-cols-12";
 /** A text link set as a link: underlined, a 48px target. */
 const textLink = "inline-flex min-h-12 items-center font-semibold text-fg underline decoration-1 underline-offset-[0.25em] hover:decoration-2";
 
-/** Band 2, what you get: the four answers to the usual worries, as type between hairlines. */
+/** Band 3, what you get: the four answers to the usual worries, as type, each over its own rule. */
 export function TrustStrip() {
   const items = ["עבודת יד", "התאמה אישית", "איסוף בחדרה או משלוח לכל הארץ", "חשבונית מסודרת"];
   return (
@@ -35,7 +35,7 @@ export function TrustStrip() {
           <li
             key={text}
             className={[
-              "border-t-[1.5px] border-fg pt-3 pb-6 font-display text-subtitle leading-[1.2] font-semibold text-balance text-fg",
+              "border-b-[1.5px] border-fg pt-5 pb-3 font-display text-lead leading-[1.25] font-semibold text-balance text-fg",
               // Unequal widths on a 12-column grid: 2, 3, 4, 3.
               ["main:col-span-2", "main:col-span-3", "main:col-span-4", "main:col-span-3"][i],
             ].join(" ")}
@@ -48,7 +48,7 @@ export function TrustStrip() {
   );
 }
 
-/** Band 3, how it works: the real three-step sequence, the only numerals on the page. */
+/** Band 4, how it works: the real three-step sequence, the only numerals on the page. */
 export function HowItWorks() {
   const steps = [
     { title: "בוחרים או מעצבים.", text: "מוצאים פריט בקטלוג, או בוחרים גוונים והקדשה בהדמיה." },
@@ -59,8 +59,11 @@ export function HowItWorks() {
     <Band ground="paper" aria-labelledby="how" className="pt-[calc(var(--section)*0.6)]">
       <div className={container}>
         <div className="max-w-[40rem]">
-          <Title id="how">איך זה עובד</Title>
-          <DrawnLine className="mt-1 w-[min(100%,17rem)]" />
+          {/* The line is exactly as wide as the title, at every screen width. */}
+          <div className="relative w-fit max-w-full pb-6">
+            <Title id="how">איך זה עובד</Title>
+            <DrawnLine className="absolute inset-x-0 bottom-0" />
+          </div>
           <Lead className="mt-5">אין כאן קופה. כל הזמנה מתחילה בשיחה קצרה איתי.</Lead>
         </div>
         <ol className="mt-12 grid gap-x-[var(--gutter)] gap-y-10 main:mt-16 main:grid-cols-3">
@@ -83,7 +86,7 @@ export function HowItWorks() {
 }
 
 /**
- * Band 4, the catalogue, on burgundy (what is offered). Two differently composed parts: home décor as rows of type
+ * Band 5, the catalogue, on burgundy (what is offered). Two differently composed parts: home décor as rows of type
  * with small sample plates (title at the inline start, rows in the wider column), then Judaica as a plain list
  * of names and prices with the title on the other side.
  */
@@ -164,14 +167,16 @@ function JudaicaStrip({ products, blurb, separated }: { products: Product[]; blu
 }
 
 /**
- * Band 5, who is behind it, on blush (Tamara's own voice). The greeting and the link to her story at the inline
- * start, with the works that last left her table beneath; her worktable hung lower on the other side. The full
+ * Band 1, who is behind it, on blush (Tamara's own voice): the first thing on the page, at her request, so it
+ * slides under the transparent header and the blush runs up to the top of the screen. The greeting and the link
+ * to her story at the inline start, with the works that last left her table beneath; her worktable on the other
+ * side. The full
  * story stays on /about. The greeting, the teaser and the line under it are edited in the admin ("תוכן האתר").
  */
 export function MeetTamara({ recent, content }: { recent: Product[]; content: Pick<HomeContent, "meetTitle" | "meetText" | "meetClosing"> }) {
   const works = recent.slice(0, 4);
   return (
-    <Band ground="blush" aria-labelledby="hi" className="-mt-4 pt-[calc(var(--section)+1rem)]">
+    <Band ground="blush" aria-labelledby="hi" className="-mt-[var(--header-h)] pt-[calc(var(--header-h)+clamp(2rem,5vw,4.5rem))] pb-[clamp(3.5rem,7vw,6.5rem)]">
       <div className={`${container} ${grid}`}>
         <div className="flex flex-col items-start gap-5 main:col-span-5">
           <Title id="hi">{bidi(content.meetTitle)}</Title>
@@ -184,7 +189,7 @@ export function MeetTamara({ recent, content }: { recent: Product[]; content: Pi
           </div>
 
           {works.length >= 3 ? (
-            <section aria-labelledby="studio" className="mt-12 w-full main:mt-20">
+            <section aria-labelledby="studio" className="mt-10 w-full main:mt-12">
               <Subtitle as="h2" id="studio">
                 מהשולחן שלי
               </Subtitle>
@@ -202,8 +207,8 @@ export function MeetTamara({ recent, content }: { recent: Product[]; content: Pi
           ) : null}
         </div>
 
-        {/* The worktable, hung lower on the other side. An illustration, so it says so. */}
-        <figure className="m-0 self-start main:col-span-6 main:col-start-7 main:mt-[clamp(6rem,14vw,13rem)]">
+        {/* The worktable on the other side. An illustration, so it says so. */}
+        <figure className="m-0 self-start main:col-span-6 main:col-start-7 main:mt-6">
           {/* eslint-disable-next-line @next/next/no-img-element -- ink on transparency must not be re-encoded */}
           <img
             src="/print/illustrations/worktable-720.webp"
@@ -223,7 +228,7 @@ export function MeetTamara({ recent, content }: { recent: Product[]; content: Pi
   );
 }
 
-/** Band 6, gifts by occasion: the six occasions as large type between hairlines, each opening the custom order. */
+/** Band 6, gifts by occasion: the six occasions as type, each over its own hairline, each opening the custom order. */
 export function GiftOccasions() {
   return (
     <Band ground="paper" aria-labelledby="gifts">
@@ -239,10 +244,10 @@ export function GiftOccasions() {
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-x-[var(--gutter)] stack:grid-cols-3">
           {occasions.map((o) => (
-            <li key={o.key} className="border-t border-line-strong">
+            <li key={o.key} className="border-b border-line-strong">
               <Link
                 href={`/custom?occasion=${o.key}`}
-                className="flex min-h-12 items-start pt-3 pb-8 font-display text-subtitle leading-[1.15] font-bold text-fg no-underline hover:underline main:text-title"
+                className="flex min-h-12 items-end pt-6 pb-3 font-display text-subtitle leading-[1.2] font-semibold text-fg no-underline hover:underline"
               >
                 {o.label}
               </Link>

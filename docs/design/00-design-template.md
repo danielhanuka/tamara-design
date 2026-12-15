@@ -153,11 +153,14 @@ slight negative tracking on large Latin display type.
 | view title (working screens) | `clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem)` at weight 800 | checkout, account, learning |
 | amount to pay | `clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem)` at weight 800 | |
 
+On this site the scale is smaller and the hero statement reads in two lines; the values in use are in
+`docs/02-brand-design-system.md` section 2.5.
+
 - **Leading and tracking (Latin).** Body 1.6; tight headings 1.04; display .98; statement .92. Tracking:
   statement −0.035em, display −0.028em, title −0.02em, everything else 0.
 - **Numerals.** Lining figures (`font-variant-numeric: lining-nums`) in the serif at weight 800 for sequence
   numbers; tabular lining figures for money and timestamps. Large sequence numerals are two digits with a
-  leading zero ("01" … "10").
+  leading zero ("01" … "10"). On this site they are shown as they are, with no leading zero ("1" … "10").
 - **Measure.** Body text at most 68ch; lead at most 34em. Headings use `text-wrap: balance`, paragraphs
   `text-wrap: pretty`.
 - **Links.** Inherit the text colour, underlined at 1px with a 0.2em offset; 2px on hover. Colour is never the
@@ -353,7 +356,7 @@ accessibility.
   the serif at weight 800, tracking −0.04em, line height .8, with a second copy drawn as a 1.25px dark outline
   offset by the misregistration distance, so it reads as a two-layer print. Numerals of a sub-group can take the
   ground colour.
-- **Responsive.** `clamp(3.25rem, 2rem + 6vw, 6.5rem)`.
+- **Responsive.** `clamp(3.25rem, 2rem + 6vw, 6.5rem)`. On this site: `clamp(2.75rem, 1.8rem + 3.6vw, 4.5rem)`, no leading zero.
 - **RTL.** The outline offset mirrors; digits stay left-to-right.
 - **Accessibility.** The large numeral is hidden from assistive technology; the number is repeated as visually
   hidden text in the item's heading; the list is an ordered list.
@@ -404,7 +407,8 @@ accessibility.
 - **Purpose.** The last call to action of a page.
 - **Anatomy.** One band in the action colour with rough edges and mottle. 8/4 split: a small statement, one line
   at lead size, the primary button (dark fill with paper-coloured text on this ground) and an optional text
-  link; at the inline end a print.
+  link; at the inline end a print. On this site the band's ground is a deepened action colour
+  (`--ink-action-deep`) under paper text, with a paper focus ring.
 - **Responsive.** Stacks below 60rem; buttons full width below 48rem.
 - **Rule.** One per page. If the page continues after it, do not repeat the primary button immediately below.
 
@@ -671,7 +675,9 @@ illustration. Responsive `srcset` with truthful `sizes`. Prints use the 1× file
 2. **Structure of a selling page, in buying order:** what it is and the action (hero) → what you get, in one
    paragraph and three facts → how it works or how it is made (the sequence) → the full contents (the index) →
    proof you can watch or try → the physical product in real photographs → who is behind it → the order →
-   questions → colophon. Each band answers one question.
+   questions → colophon. Each band answers one question. On this site's home page "who is behind it"
+   ("היי, אני תמרה") comes first, before the hero, at the owner's request; the rest keeps this order: hero → what
+   you get → how it works → the catalogue → gifts by occasion → the closing band → questions.
 3. **Calm transactional flow.** A form flow is one page of numbered groups (the numbers are a real sequence)
    with the summary beside it; the final group holds the consents and the one button. Sign-in, recovery and
    status pages are a single column: a title, a sentence, one form group.
@@ -696,7 +702,8 @@ These are minimums. A restyle that breaks one is not finished.
 - **Contrast.** Text at least 4.5:1, large text and meaningful graphics at least 3:1, on every ground. The
   action colour is never text on paper.
 - **Focus.** A 3px outline, 3px offset, on every focusable element: dark on paper and on the action colour, the
-  action colour on the dark band, paper on the ground-ink band. Never removed without a replacement.
+  action colour on the dark band, paper on the ground-ink band (on this site, paper on the action band too).
+  Never removed without a replacement.
 - **Keyboard.** Skip link first. Logical order that mirrors in RTL. Menus and disclosure rows are operable by
   keyboard.
 - **Targets.** 44px minimum; controls 50px.

@@ -46,8 +46,9 @@ test.describe("home", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("עיצוב לבית, ביציקת יד. בגוונים שלך.");
     await expect(page.getByRole("link", { name: "לראות את העבודות" })).toHaveAttribute("href", "/shop");
     const headings = await page.locator("main h2").allTextContents();
-    // Buying order (docs/design/00 section 10.2): the sequence before the catalogue, the closing band before the questions.
-    expect(headings.map((h) => h.trim())).toEqual(["איך זה עובד", "עיצוב לבית", "יודאיקה", "היי, אני תמרה", "מהשולחן שלי", "מתנות לפי אירוע", "אפשר פשוט לשאול אותי.", "עוד שאלה?"]);
+    // Tamara's greeting first, at her request; then buying order (docs/design/00 section 10.2): the sequence before the
+    // catalogue, the closing band before the questions.
+    expect(headings.map((h) => h.trim())).toEqual(["היי, אני תמרה", "מהשולחן שלי", "איך זה עובד", "עיצוב לבית", "יודאיקה", "מתנות לפי אירוע", "אפשר פשוט לשאול אותי.", "עוד שאלה?"]);
     await expect(page.getByRole("region", { name: "מה חשוב לדעת" })).toContainText("חשבונית מסודרת");
     await expect(page.locator('section[aria-labelledby="featured"] [data-testid="product-card"]')).toHaveCount(4);
     // The phone navigation lives behind the header's menu button (it replaced the bottom bar).
@@ -316,7 +317,7 @@ test.describe("about and shell", () => {
   test("the story appears verbatim, on the about page only", async ({ page }) => {
     await page.goto("/about");
     await expect(page.getByTestId("story")).toHaveText(
-      "היי, אני תמרה, נעים מאוד. את האהבה לעיצוב גיליתי כבר בתיכון. כשבני נולד עם כמה אתגרים וחיפשתי דרך לעבוד מהבית, מצאתי הזדמנות להגשים את עצמי ולעשות משהו שאני אוהבת כבר שנים. כך נולד העסק שלי.",
+      "היי, אני תמרה, נעים מאוד. את האהבה לעיצוב גיליתי כבר בתיכון. מצאתי הזדמנות להגשים את עצמי ולעשות משהו שאני אוהבת כבר שנים. כך נולד העסק שלי.",
     );
     await noHorizontalScroll(page);
     await expectNoAxeViolations(page);

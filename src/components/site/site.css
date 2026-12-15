@@ -37,8 +37,9 @@
    * Hero (section 6.2). On tall screens (aspect ratio at most 10:11) the print becomes a band above the
    * headline, standing on a 1.5px ground line in the dark ink; the seal is hidden; the button goes full width.
    * ------------------------------------------------------------------------------------------------------- */
+  /* Sized so that the longest line Tamara typed stays on one line: the statement reads in two lines. */
   .home-hero-title {
-    font-size: min(7.25rem, 7.4vw, 13vh);
+    font-size: min(4rem, 4.4vw, 10vh);
   }
   /* The illustration runs to the screen's edge at the inline start (the right edge, where its hands leave the
      sheet), whatever the container width. Never mirrored. */
@@ -57,12 +58,12 @@
   }
   @media (max-width: 44rem) {
     .home-hero-title {
-      font-size: min(13.5vw, 8vh);
+      font-size: min(7.6vw, 8vh);
     }
   }
   @media (max-width: 21rem) {
     .home-hero-title {
-      font-size: 13vw;
+      font-size: 7.6vw;
     }
   }
 
@@ -96,7 +97,7 @@
   }
   /* One column: the headline may take the full width. */
   .home-hero-title {
-    font-size: min(12.5vw, 8.5svh, 7.25rem);
+    font-size: min(7.6vw, 8.5svh, 4rem);
   }
   .home-hero-actions > * {
     width: calc(100% - var(--register));

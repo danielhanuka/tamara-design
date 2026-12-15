@@ -11,22 +11,22 @@ const ALT = "איור: שתי ידיים יוצקות שרף מכוס אל תב�
 const DIR = "/print/illustrations";
 
 /**
- * Home, band 1 (docs/design/00 section 6.2): the headline as the hero statement, the one-line offer and the
+ * Home, band 2 (docs/design/00 section 6.2), under Tamara's greeting: the headline as the hero statement, the one-line offer and the
  * primary button on paper; the editorial illustration standing on a short burgundy band, with one seal on its
  * open side. The illustration shows hands, so it is never mirrored: its hands run off the sheet's right edge,
  * which therefore meets the right edge of the screen (the inline start of this RTL page). On tall
- * screens the wide version becomes a band above the headline, on a 1.5px ground line. The hero slides under the
- * transparent header, so the paper and its grain run up to the top of the screen. The statement (one line per
- * line Tamara typed) and the offer are edited in the admin ("תוכן האתר").
+ * screens the wide version becomes a band above the headline, on a 1.5px ground line. The statement (one line
+ * per line Tamara typed, sized so that each typed line stays on one line) and the offer are edited in the admin
+ * ("תוכן האתר").
  */
 export function Hero({ content }: { content: Pick<HomeContent, "heroTitle" | "heroOffer"> }) {
   const title = lines(content.heroTitle);
   return (
-    <section aria-labelledby="hero-title" className="home-hero -mt-[var(--header-h)]">
-      <Band ground="paper" padded={false} className="z-[1] overflow-x-clip pt-[calc(var(--header-h)+clamp(1rem,4svh,3rem))]">
-        <div className="home-hero-grid mx-auto grid max-w-[var(--container)] gap-x-[var(--gutter)] main:min-h-[min(calc(100svh-var(--header-h)-6rem),56rem)] main:grid-cols-12">
+    <section aria-labelledby="hero-title" className="home-hero">
+      <Band ground="paper" padded={false} className="z-[1] overflow-x-clip pt-[clamp(2rem,6svh,4rem)]">
+        <div className="home-hero-grid mx-auto grid max-w-[var(--container)] gap-x-[var(--gutter)] main:min-h-[min(calc(100svh-var(--header-h)-10rem),44rem)] main:grid-cols-12">
           <div className="home-hero-text flex flex-col items-start justify-center gap-6 pb-[clamp(2.5rem,7svh,5rem)] main:col-span-7 main:col-start-6 main:row-start-1">
-            <h1 id="hero-title" className="home-hero-title max-w-[7.6em] font-display leading-[1.02] font-extrabold text-balance text-fg">
+            <h1 id="hero-title" className="home-hero-title font-display leading-[1.12] font-extrabold text-balance text-fg">
               {title.map((line, i) => (
                 <Fragment key={i}>
                   {i > 0 ? " " : null}
